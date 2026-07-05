@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon TCG | The Retro Rabbit Hole</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070F1A;--surface:#0D1B2E;--panel:#122036;
+  --yellow:#FFD700;--yellow-lt:#FFF176;--yellow-dk:#C8A000;
+  --red:#CC2200;--red-lt:#EF5350;--blue:#1565C0;--blue-lt:#42A5F5;
+  --cream:#F5F5F5;--mid:rgba(245,245,245,0.72);--soft:rgba(245,245,245,0.42);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cream);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 25% 30%,rgba(21,101,192,0.2) 0%,transparent 50%),
+    radial-gradient(ellipse at 75% 65%,rgba(255,215,0,0.08) 0%,transparent 45%),
+    radial-gradient(ellipse at 50% 90%,rgba(204,34,0,0.12) 0%,transparent 40%);
+  pointer-events:none;z-index:0;
+}
+/* pokéball ring bg */
+body::after{
+  content:'';position:fixed;
+  width:80vmax;height:80vmax;border-radius:50%;
+  border:2px solid rgba(255,215,0,0.04);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;z-index:0;
+}
+
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(7,15,26,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,215,0,0.15);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--blue-lt));}
+.back-btn{display:flex;align-items:center;gap:0.5rem;text-decoration:none;font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--soft);transition:color 0.2s;}
+.back-btn:hover{color:var(--yellow);}
+.nav-title{font-weight:900;font-size:1rem;letter-spacing:0.04em;color:var(--yellow);}
+.nav-right{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:var(--soft);text-transform:uppercase;}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 3rem;overflow:hidden;}
+
+/* pokeball decorations */
+.pb-ring{position:absolute;border-radius:50%;border:2px solid;pointer-events:none;}
+.pbr1{width:600px;height:600px;border-color:rgba(255,215,0,0.05);top:50%;left:50%;transform:translate(-50%,-50%);animation:pbSpin 50s linear infinite;}
+.pbr2{width:420px;height:420px;border-color:rgba(204,34,0,0.07);top:50%;left:50%;transform:translate(-50%,-50%);animation:pbSpin 35s linear infinite reverse;}
+.pbr3{width:260px;height:260px;border-color:rgba(255,215,0,0.08);top:50%;left:50%;transform:translate(-50%,-50%);animation:pbSpin 22s linear infinite;}
+/* horizontal line thru rings */
+.pb-line{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:2px;background:rgba(255,215,0,0.04);pointer-events:none;}
+@keyframes pbSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+/* lightning bolts */
+.bolt{position:absolute;font-size:6rem;color:rgba(255,215,0,0.06);pointer-events:none;user-select:none;animation:boltFlick 4s infinite;}
+.b1{top:10%;left:5%;animation-delay:0s;}
+.b2{bottom:15%;right:7%;animation-delay:1.8s;font-size:4rem;}
+.b3{top:55%;left:2%;animation-delay:3s;font-size:3rem;}
+.b4{top:20%;right:8%;font-size:5rem;animation-delay:0.9s;}
+@keyframes boltFlick{0%,88%,100%{opacity:1;}91%{opacity:0.15;}94%{opacity:1;}97%{opacity:0.2;}}
+
+.hero-badges{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;animation:fadeUp 0.8s 0.1s both;}
+.badge{padding:5px 16px;font-family:'DM Mono',monospace;font-size:0.54rem;letter-spacing:0.15em;text-transform:uppercase;border-radius:2px;}
+.b-play{background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.4);color:var(--yellow);}
+.b-sanc{background:rgba(0,180,80,0.1);border:1px solid rgba(100,220,120,0.3);color:#90EE90;}
+
+.hero-icon{font-size:5rem;display:block;margin-bottom:0.75rem;animation:fadeUp 0.8s 0.2s both;filter:drop-shadow(0 0 40px rgba(255,215,0,0.5));animation-name:fadeUp,elecFlash;}
+@keyframes elecFlash{0%,85%,100%{filter:drop-shadow(0 0 40px rgba(255,215,0,0.5));}88%{filter:drop-shadow(0 0 80px rgba(255,215,0,0.9));}91%{filter:drop-shadow(0 0 40px rgba(255,215,0,0.5));}}
+
+.hero-title{font-weight:900;font-size:clamp(3rem,8vw,7rem);line-height:0.95;letter-spacing:-0.02em;animation:fadeUp 0.8s 0.3s both;}
+.hero-title .electric{color:var(--yellow);text-shadow:0 0 60px rgba(255,215,0,0.45),0 0 120px rgba(255,215,0,0.2);display:block;}
+.hero-title .tcg{color:var(--mid);font-size:0.5em;letter-spacing:0.1em;display:block;margin-top:0.1em;}
+.hero-sub{font-size:clamp(0.95rem,1.8vw,1.15rem);color:var(--mid);line-height:1.75;max-width:560px;margin:1.5rem auto 0;font-style:italic;animation:fadeUp 0.8s 0.45s both;}
+
+/* type badge row */
+.types-row{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin:1.75rem 0;animation:fadeUp 0.8s 0.55s both;}
+.type-badge{padding:4px 12px;border-radius:3px;font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;}
+.t-fire{background:#E53935;color:#FFE0B2;} .t-water{background:#1E88E5;color:#BBDEFB;}
+.t-grass{background:#388E3C;color:#C8E6C9;} .t-electric{background:#F9A825;color:#212121;}
+.t-psychic{background:#8E24AA;color:#E1BEE7;} .t-normal{background:#546E7A;color:#ECEFF1;}
+
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s 0.65s both;}
+.btn-electric{background:linear-gradient(135deg,rgba(21,101,192,0.85),rgba(25,118,210,0.75));color:var(--yellow);padding:13px 28px;font-weight:900;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,215,0,0.4);display:inline-block;transition:all 0.25s;box-shadow:0 0 20px rgba(21,101,192,0.25);}
+.btn-electric:hover{box-shadow:0 0 50px rgba(255,215,0,0.3);}
+.btn-ghost{background:transparent;color:var(--mid);padding:13px 28px;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(245,245,245,0.2);display:inline-block;transition:all 0.25s;}
+.btn-ghost:hover{background:rgba(255,255,255,0.04);color:var(--cream);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+.section-label{font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--yellow);display:flex;align-items:center;gap:0.7rem;margin-bottom:0.75rem;}
+.section-label::before{content:'';display:block;width:28px;height:1px;background:var(--yellow);}
+.section-title{font-weight:900;font-size:clamp(1.5rem,3vw,2.5rem);color:var(--yellow);margin-bottom:0.5rem;line-height:1.1;}
+.section-body{font-size:0.97rem;color:var(--mid);line-height:1.8;max-width:640px;}
+
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-top:2rem;}
+.ev-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,215,0,0.1);padding:1.6rem;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;}
+.ev-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--yellow),var(--red));}
+.ev-card:hover{transform:translateX(4px);border-color:rgba(255,215,0,0.35);box-shadow:0 8px 40px rgba(21,101,192,0.25);}
+.ev-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;}
+.ev-date .evm{font-family:'DM Mono',monospace;font-size:0.48rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--soft);display:block;}
+.ev-date .evd{font-weight:900;font-size:2rem;color:var(--yellow);line-height:1;display:block;}
+.ev-icon{font-size:1.8rem;}
+.ev-name{font-weight:900;font-size:1.05rem;color:var(--cream);margin-bottom:0.4rem;line-height:1.25;}
+.ev-desc{font-size:0.875rem;color:var(--mid);line-height:1.6;margin-bottom:0.9rem;}
+.ev-tags{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.etag{font-family:'DM Mono',monospace;font-size:0.48rem;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:2px;}
+.ey{background:rgba(255,215,0,0.14);color:var(--yellow);border:1px solid rgba(255,215,0,0.25);}
+.eg{background:rgba(0,200,80,0.1);color:#90EE90;border:1px solid rgba(0,200,80,0.2);}
+.es{background:rgba(245,245,245,0.06);color:var(--mid);border:1px solid rgba(245,245,245,0.1);}
+.er{background:rgba(204,34,0,0.12);color:#EF9A9A;border:1px solid rgba(204,34,0,0.2);}
+
+.stock-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:1.5rem;list-style:none;}
+.stock-grid li{display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1rem;background:rgba(255,255,255,0.025);border:1px solid rgba(255,215,0,0.1);font-size:0.9rem;color:var(--mid);transition:border-color 0.2s,background 0.2s;}
+.stock-grid li:hover{border-color:rgba(255,215,0,0.3);background:rgba(255,215,0,0.03);}
+.stock-grid li::before{content:'▸';color:var(--yellow);font-size:0.7rem;}
+
+.formats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.07);margin-top:1.5rem;}
+.fmt{background:var(--bg);padding:1.5rem 1.25rem;}
+.fmt::after{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--red),var(--yellow));margin-top:1rem;transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.fmt:hover::after{transform:scaleX(1);}
+.fmt-icon{font-size:1.4rem;display:block;margin-bottom:0.6rem;}
+.fmt-name{font-weight:900;font-size:0.92rem;color:var(--yellow);margin-bottom:0.35rem;}
+.fmt-desc{font-size:0.82rem;color:var(--soft);line-height:1.6;}
+
+.divider{border:none;border-top:1px solid rgba(255,215,0,0.08);margin:0;}
+.cta-strip{background:linear-gradient(135deg,rgba(13,27,46,0.98),rgba(7,15,26,0.98));border-top:1px solid rgba(255,215,0,0.12);border-bottom:1px solid rgba(255,215,0,0.12);}
+.cta-inner{max-width:1100px;margin:0 auto;padding:3rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.cta-text h3{font-weight:900;font-size:1.5rem;color:var(--yellow);margin-bottom:0.5rem;}
+.cta-text p{font-size:0.95rem;color:var(--mid);line-height:1.7;}
+footer{background:rgba(4,8,16,0.98);border-top:1px solid rgba(255,215,0,0.08);}
+footer::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--blue-lt));}
+.fi{max-width:1100px;margin:0 auto;padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;}
+.fl{font-weight:900;font-size:0.9rem;color:rgba(255,215,0,0.45);}
+footer p{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,245,245,0.18);}
+.fhp{color:rgba(255,215,0,0.3);}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.in{opacity:1;transform:none;}
+.d1{transition-delay:0.07s;}.d2{transition-delay:0.14s;}.d3{transition-delay:0.21s;}.d4{transition-delay:0.28s;}
+@media(max-width:700px){.stock-grid{grid-template-columns:1fr;}.cta-inner{flex-direction:column;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="back-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to the hole
+  </a>
+  <span class="nav-title">⚡ Pokémon TCG</span>
+  <span class="nav-right">Mount Pleasant, IA</span>
+</nav>
+
+<section class="hero">
+  <div class="pb-ring pbr1"></div><div class="pb-ring pbr2"></div><div class="pb-ring pbr3"></div>
+  <div class="pb-line"></div>
+  <div class="bolt b1">⚡</div><div class="bolt b2">⚡</div><div class="bolt b3">⚡</div><div class="bolt b4">⚡</div>
+
+  <div class="hero-badges">
+    <span class="badge b-play">⚡ Play! Pokémon Official</span>
+    <span class="badge b-sanc">✓ Sanctioned Location</span>
+  </div>
+  <span class="hero-icon">⚡</span>
+  <h1 class="hero-title">
+    <span class="electric">Pokémon</span>
+    <span class="tcg">Trading Card Game</span>
+  </h1>
+  <p class="hero-sub">Southeast Iowa's official Play! Pokémon venue. Your season ranking is built right here.</p>
+  <div class="types-row">
+    <span class="type-badge t-fire">🔥 Fire</span>
+    <span class="type-badge t-water">💧 Water</span>
+    <span class="type-badge t-grass">🌿 Grass</span>
+    <span class="type-badge t-electric">⚡ Electric</span>
+    <span class="type-badge t-psychic">🔮 Psychic</span>
+    <span class="type-badge t-normal">⬜ Normal</span>
+  </div>
+  <div class="hero-ctas">
+    <a href="#events" class="btn-electric">See Event Schedule</a>
+    <a href="index.html" class="btn-ghost">← Back to Store</a>
+  </div>
+</section>
+<hr class="divider">
+<div class="section reveal" id="events">
+  <div class="section-label">Battle Arena</div>
+  <h2 class="section-title">Upcoming Events</h2>
+  <p class="section-body">All events are officially sanctioned through Play! Pokémon and count toward your season ranking.</p>
+  <div class="events-grid">
+    <div class="ev-card reveal d1">
+      <div class="ev-top"><div class="ev-date"><span class="evm">Every</span><span class="evd">SAT</span></div><span class="ev-icon">⚡</span></div>
+      <div class="ev-name">Pokémon League Night</div>
+      <p class="ev-desc">Sanctioned weekly league. Earn ranking points every session. All ages, all skill levels — beginners especially welcome.</p>
+      <div class="ev-tags"><span class="etag ey">League</span><span class="etag eg">All Ages</span><span class="etag es">Weekly</span></div>
+    </div>
+    <div class="ev-card reveal d2">
+      <div class="ev-top"><div class="ev-date"><span class="evm">Apr</span><span class="evd">19</span></div><span class="ev-icon">🏆</span></div>
+      <div class="ev-name">Standard Tournament</div>
+      <p class="ev-desc">Sanctioned Standard format. Prizes for top finishers. Championship Points on the line.</p>
+      <div class="ev-tags"><span class="etag ey">Standard</span><span class="etag eg">Championship Points</span><span class="etag er">Entry Fee</span></div>
+    </div>
+    <div class="ev-card reveal d3">
+      <div class="ev-top"><div class="ev-date"><span class="evm">Apr</span><span class="evd">27</span></div><span class="ev-icon">🌟</span></div>
+      <div class="ev-name">Prerelease Weekend</div>
+      <p class="ev-desc">Be among the first to open the newest set. Sealed format — build with what you pull. Great for all experience levels.</p>
+      <div class="ev-tags"><span class="etag ey">Sealed</span><span class="etag eg">New Set</span><span class="etag es">All Levels</span></div>
+    </div>
+    <div class="ev-card reveal d4">
+      <div class="ev-top"><div class="ev-date"><span class="evm">Ongoing</span><span class="evd">OPEN</span></div><span class="ev-icon">🎲</span></div>
+      <div class="ev-name">Open Casual Play</div>
+      <p class="ev-desc">Not ready for tournaments? Come in and play casually anytime. We keep space available for open gaming during store hours.</p>
+      <div class="ev-tags"><span class="etag es">Any Format</span><span class="etag eg">No Entry Fee</span></div>
+    </div>
+  </div>
+</div>
+<hr class="divider">
+<div class="section reveal">
+  <div class="section-label">The Shop</div>
+  <h2 class="section-title">What's In Stock</h2>
+  <p class="section-body">Newest sets, singles, and everything you need to build and compete. Follow our Facebook for fresh arrivals.</p>
+  <ul class="stock-grid">
+    <li>Current set booster packs</li><li>Elite Trainer Boxes</li>
+    <li>Singles — common through rare</li><li>Vintage cards & binder specials</li>
+    <li>Card sleeves & binders</li><li>Dice & counters</li>
+    <li>League supplies</li><li>Playmats</li>
+  </ul>
+</div>
+<hr class="divider">
+<div class="section reveal">
+  <div class="section-label">Learn the Formats</div>
+  <h2 class="section-title">Format Guide</h2>
+  <p class="section-body">New to competitive Pokémon? Here's how the formats break down. Ask us anything.</p>
+  <div class="formats-grid">
+    <div class="fmt reveal d1"><span class="fmt-icon">⚡</span><div class="fmt-name">Standard</div><p class="fmt-desc">Newest card sets only. The main format for sanctioned league and tournament play.</p></div>
+    <div class="fmt reveal d2"><span class="fmt-icon">📖</span><div class="fmt-name">Expanded</div><p class="fmt-desc">Larger card pool going back further. More strategy depth for experienced players.</p></div>
+    <div class="fmt reveal d3"><span class="fmt-icon">🌟</span><div class="fmt-name">Sealed</div><p class="fmt-desc">Open packs, build a deck from what you pull. Equal footing — used for prerelease events.</p></div>
+    <div class="fmt reveal d4"><span class="fmt-icon">🤝</span><div class="fmt-name">Casual</div><p class="fmt-desc">No rules, no format restrictions. Just come and play. Perfect for learning the game.</p></div>
+  </div>
+</div>
+<div class="cta-strip reveal">
+  <div class="cta-inner">
+    <div class="cta-text"><h3>Ready to train?</h3><p>Walk in for weekly league nights — no registration needed. For tournaments with limited seating, message us on Facebook first.</p></div>
+    <a href="#" class="btn-electric">Message on Facebook ⚡</a>
+  </div>
+</div>
+<footer>
+  <div class="fi">
+    <span class="fl">The Retro Rabbit Hole</span>
+    <p>114 N. Main St, Suite 101 · Mount Pleasant, IA · Play! Pokémon Official</p>
+    <p class="fhp">HedgePost LLC</p>
+  </div>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books & Guides | The Retro Rabbit Hole</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Zilla+Slab:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100C06;--surface:#1A1409;--panel:#221A0A;
+  --amber:#D4943A;--amber-lt:#EAB860;--amber-dk:#9A6A18;
+  --rust:#B84020;--sage:#7A9E7E;
+  --cream:#F0E8D0;--mid:rgba(240,232,208,0.72);--soft:rgba(240,232,208,0.42);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cream);font-family:'Zilla Slab',Georgia,serif;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 35% 35%,rgba(212,148,58,0.1) 0%,transparent 50%),radial-gradient(ellipse at 70% 70%,rgba(184,64,32,0.07) 0%,transparent 45%);pointer-events:none;z-index:0;}
+/* page lines */
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(212,148,58,0.03) 28px,rgba(212,148,58,0.03) 29px);pointer-events:none;z-index:0;}
+
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(16,12,6,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,148,58,0.2);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber-dk),var(--amber-lt),var(--rust));}
+.back-btn{display:flex;align-items:center;gap:0.5rem;text-decoration:none;font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--soft);transition:color 0.2s;}
+.back-btn:hover{color:var(--amber-lt);}
+.nav-title{font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;font-style:italic;color:var(--amber);}
+.nav-right{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:var(--soft);text-transform:uppercase;}
+
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 3rem;overflow:hidden;}
+.book-deco{position:absolute;font-size:14rem;opacity:0.025;pointer-events:none;user-select:none;}
+.bd1{top:5%;left:2%;}
+.bd2{bottom:8%;right:3%;font-size:10rem;color:rgba(184,64,32,0.04);}
+
+.hero-icon{font-size:5rem;display:block;margin-bottom:1rem;animation:fadeUp 0.8s both;filter:drop-shadow(0 8px 24px rgba(212,148,58,0.3));}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--amber);margin-bottom:0.75rem;animation:fadeUp 0.8s 0.1s both;}
+.hero-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.8rem,7vw,6.5rem);line-height:1;letter-spacing:-0.01em;animation:fadeUp 0.8s 0.2s both;}
+.hero-title .main{color:var(--amber-lt);text-shadow:0 0 60px rgba(212,148,58,0.25);display:block;}
+.hero-title .sub{font-style:italic;color:var(--mid);font-size:0.45em;display:block;margin-top:0.2em;letter-spacing:0.05em;}
+.hero-desc{font-size:clamp(0.95rem,1.8vw,1.15rem);color:var(--mid);line-height:1.8;max-width:560px;margin:1.5rem auto 0;font-style:italic;animation:fadeUp 0.8s 0.35s both;}
+.genres-row{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin:1.75rem 0;animation:fadeUp 0.8s 0.45s both;}
+.genre{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border:1px solid rgba(212,148,58,0.25);color:var(--amber);background:rgba(212,148,58,0.07);}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s 0.55s both;}
+.btn-amber{background:linear-gradient(135deg,var(--amber-dk),var(--amber));color:#100C06;padding:13px 28px;font-family:'Playfair Display',serif;font-size:0.82rem;font-weight:700;text-decoration:none;border:none;display:inline-block;transition:all 0.25s;box-shadow:0 4px 20px rgba(212,148,58,0.2);}
+.btn-amber:hover{box-shadow:0 8px 40px rgba(212,148,58,0.35);}
+.btn-ghost{background:transparent;color:var(--mid);padding:13px 28px;font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(240,232,208,0.2);display:inline-block;transition:all 0.25s;}
+.btn-ghost:hover{background:rgba(255,255,255,0.03);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+.section-label{font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:0.7rem;margin-bottom:0.75rem;}
+.section-label::before{content:'';display:block;width:28px;height:1px;background:var(--amber);}
+.section-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.8rem);color:var(--amber-lt);margin-bottom:0.5rem;line-height:1.1;}
+.section-title em{color:var(--cream);font-style:italic;}
+.section-body{font-size:0.97rem;color:var(--mid);line-height:1.85;max-width:640px;}
+
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(212,148,58,0.08);border:1px solid rgba(212,148,58,0.08);margin-top:2rem;}
+.cat{background:var(--bg);padding:1.75rem 1.5rem;transition:background 0.2s;}
+.cat:hover{background:rgba(212,148,58,0.04);}
+.cat::after{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--amber),var(--rust));margin-top:1rem;transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.cat:hover::after{transform:scaleX(1);}
+.cat-icon{font-size:1.75rem;display:block;margin-bottom:0.65rem;}
+.cat-name{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:1.05rem;color:var(--amber-lt);margin-bottom:0.35rem;}
+.cat-desc{font-size:0.83rem;color:var(--soft);line-height:1.6;}
+
+.divider{border:none;border-top:1px solid rgba(212,148,58,0.1);margin:0;}
+.cta-strip{background:linear-gradient(135deg,rgba(26,20,9,0.98),rgba(16,12,6,0.98));border-top:1px solid rgba(212,148,58,0.12);}
+.cta-inner{max-width:1100px;margin:0 auto;padding:3rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.cta-text h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;color:var(--amber-lt);margin-bottom:0.5rem;}
+.cta-text p{font-size:0.95rem;color:var(--mid);line-height:1.7;}
+footer{background:rgba(6,4,2,0.98);border-top:1px solid rgba(212,148,58,0.1);}
+footer::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--amber-dk),var(--amber-lt),var(--rust));}
+.fi{max-width:1100px;margin:0 auto;padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;}
+.fl{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:0.95rem;color:rgba(212,148,58,0.45);}
+footer p{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(240,232,208,0.18);}
+.fhp{color:rgba(212,148,58,0.3);}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.in{opacity:1;transform:none;}
+.d1{transition-delay:0.07s;}.d2{transition-delay:0.14s;}.d3{transition-delay:0.21s;}.d4{transition-delay:0.28s;}.d5{transition-delay:0.35s;}.d6{transition-delay:0.42s;}
+@media(max-width:700px){.cta-inner{flex-direction:column;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="back-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to the hole
+  </a>
+  <span class="nav-title">Books & Guides</span>
+  <span class="nav-right">Mount Pleasant, IA</span>
+</nav>
+<section class="hero">
+  <div class="book-deco bd1">📚</div>
+  <div class="book-deco bd2">🔮</div>
+  <span class="hero-eyebrow">Fall Into the Pages</span>
+  <span class="hero-icon">📚</span>
+  <h1 class="hero-title">
+    <span class="main">Books &</span>
+    <span class="sub">Guides, Lore & Unexpected Finds</span>
+  </h1>
+  <p class="hero-desc">Gaming history, strategy guides, science fiction, fantasy, and finds you didn't know you needed. Our book section is its own rabbit hole entirely.</p>
+  <div class="genres-row">
+    <span class="genre">Gaming History</span><span class="genre">Strategy Guides</span>
+    <span class="genre">Sci-Fi</span><span class="genre">Fantasy</span>
+    <span class="genre">Graphic Novels</span><span class="genre">Collector's Editions</span>
+  </div>
+  <div class="hero-ctas">
+    <a href="#browse" class="btn-amber">Browse the Shelf</a>
+    <a href="index.html" class="btn-ghost">← Back to Store</a>
+  </div>
+</section>
+<hr class="divider">
+<div class="section reveal" id="browse">
+  <div class="section-label">The Stacks</div>
+  <h2 class="section-title">What You'll <em>Find</em></h2>
+  <p class="section-body">Our book inventory rotates constantly — new trade-ins arrive every week, and sometimes people bring in entire collections. You never know what's waiting.</p>
+  <div class="cats-grid">
+    <div class="cat reveal d1"><span class="cat-icon">🎮</span><div class="cat-name">Gaming History</div><p class="cat-desc">The stories behind the consoles, the companies, and the games that shaped culture. Console Wars, Blood, Sweat, and Pixels, and more.</p></div>
+    <div class="cat reveal d2"><span class="cat-icon">📖</span><div class="cat-name">Strategy Guides</div><p class="cat-desc">Official guides, hint books, and the beloved thick-paged walkthroughs from the cartridge era. Collector's items now.</p></div>
+    <div class="cat reveal d3"><span class="cat-icon">🚀</span><div class="cat-name">Science Fiction</div><p class="cat-desc">Classic and modern sci-fi — Asimov, Dick, Le Guin, and the writers who saw tomorrow coming first.</p></div>
+    <div class="cat reveal d4"><span class="cat-icon">🐉</span><div class="cat-name">Fantasy</div><p class="cat-desc">Tolkien to Sanderson, Pratchett to Jordan. If it has a dragon, a map, or a chosen one — we probably have it.</p></div>
+    <div class="cat reveal d5"><span class="cat-icon">📰</span><div class="cat-name">Graphic Novels</div><p class="cat-desc">Collected editions, manga, and illustrated storytelling that earns its place alongside any novel.</p></div>
+    <div class="cat reveal d6"><span class="cat-icon">✨</span><div class="cat-name">Surprises</div><p class="cat-desc">The finds you didn't know existed. Oddities, collector's editions, and books that belong in a glass case — but we'll sell them to you anyway.</p></div>
+  </div>
+</div>
+<div class="cta-strip reveal">
+  <div class="cta-inner">
+    <div class="cta-text"><h3>Sell your books.</h3><p>Bring in books you've finished or collections you're ready to part with. We evaluate and make fair offers on the spot.</p></div>
+    <a href="trade.html" class="btn-amber">Sell or Trade</a>
+  </div>
+</div>
+<footer>
+  <div class="fi"><span class="fl">The Retro Rabbit Hole</span><p>114 N. Main St · Mount Pleasant, IA · Locally Owned</p><p class="fhp">HedgePost LLC</p></div>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

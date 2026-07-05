@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Retro Rabbit Hole | Mount Pleasant, Iowa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #0E1628;
+  --navy2:   #162040;
+  --blue:    #1E3A7A;
+  --gold:    #F5C842;
+  --orange:  #F08030;
+  --sky:     #7EC8E3;
+  --cream:   #FBF7EE;
+  --ink:     #0E1628;
+  --white:   #FAFAFA;
+  --green:   #5CC87A;
+  --red:     #E04040;
+  --purple:  #7B3FA0;
+  --electric:#FFD700;
+  --mid:     rgba(250,247,238,0.7);
+  --soft:    rgba(250,247,238,0.45);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── STAR FIELD ── */
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── SLIM TOP BAR ── */
+.topbar {
+  position: relative;
+  z-index: 10;
+  background: rgba(14,22,40,0.9);
+  border-bottom: 2px solid rgba(245,200,66,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 48px;
+  backdrop-filter: blur(8px);
+}
+.topbar-left {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.topbar-left span { color: var(--gold); }
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.topbar-right a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.topbar-right a:hover { color: var(--gold); }
+.topbar-right .visit-btn {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 5px 14px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.topbar-right .visit-btn:hover { background: var(--orange); color: var(--white); }
+
+/* ── HERO — LOGO CENTERSTAGE ── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  overflow: hidden;
+}
+
+/* Radial glow behind logo */
+.hero-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,200,66,0.07) 0%, rgba(126,200,227,0.04) 40%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  pointer-events: none;
+  animation: glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100%{opacity:0.7;transform:translate(-50%,-55%) scale(1);}
+  50%{opacity:1;transform:translate(-50%,-55%) scale(1.06);}
+}
+
+/* Logo block */
+.logo-block {
+  position: relative;
+  z-index: 2;
+  animation: logoIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes logoIn {
+  from{opacity:0;transform:translateY(-24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* THE word */
+.logo-the {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.55rem, 1.5vw, 0.85rem);
+  color: var(--sky);
+  letter-spacing: 0.45em;
+  display: block;
+  margin-bottom: 0.4em;
+  text-shadow: 0 0 20px rgba(126,200,227,0.4);
+}
+
+/* RETRO word */
+.logo-retro {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  color: var(--gold);
+  text-shadow:
+    4px 4px 0 var(--orange),
+    8px 8px 0 rgba(240,128,48,0.35),
+    0 0 60px rgba(245,200,66,0.25);
+  display: block;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+/* RABBIT HOLE words */
+.logo-rabbit-hole {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.1rem, 3.2vw, 2.8rem);
+  color: var(--sky);
+  text-shadow:
+    3px 3px 0 var(--blue),
+    0 0 40px rgba(126,200,227,0.2);
+  display: block;
+  line-height: 1.4;
+  margin-top: 0.15em;
+  letter-spacing: 0.04em;
+}
+
+/* Bunny mascot — floats beside the logo at large screens */
+.logo-bunny {
+  display: block;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  margin-top: 1rem;
+  animation: bunnyFloat 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+}
+@keyframes bunnyFloat {
+  0%,100%{transform:translateY(0) rotate(-4deg);}
+  50%{transform:translateY(-14px) rotate(4deg);}
+}
+
+/* Tagline */
+.hero-tagline {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-weight: 700;
+  color: var(--mid);
+  margin-top: 1.75rem;
+  letter-spacing: 0.02em;
+  animation: logoIn 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+.hero-tagline strong { color: var(--gold); }
+
+/* Pip row */
+.category-pips {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+  animation: logoIn 0.9s 0.35s cubic-bezier(0.22,1,0.36,1) both;
+}
+.cpip {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 1px solid rgba(245,200,66,0.25);
+  color: var(--soft);
+  border-radius: 2px;
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: logoIn 0.9s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+.scroll-cue span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.scroll-arrow {
+  width: 20px; height: 20px;
+  border-right: 2px solid rgba(245,200,66,0.4);
+  border-bottom: 2px solid rgba(245,200,66,0.4);
+  transform: rotate(45deg);
+  animation: arrowBounce 1.5s ease-in-out infinite;
+}
+@keyframes arrowBounce {
+  0%,100%{transform:rotate(45deg) translateY(0);}
+  50%{transform:rotate(45deg) translateY(5px);}
+}
+
+/* ── AUDIENCE GRID — THE HEART ── */
+.audiences {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.grid-label::before,.grid-label::after {
+  content:'';
+  display:block;
+  width:40px;height:1px;
+  background:rgba(245,200,66,0.35);
+}
+
+/* The grid — 3 columns, 2 rows, last row spans */
+.aud-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* Audience card */
+.aud-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.22s, box-shadow 0.22s;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(22,32,64,0.7);
+  backdrop-filter: blur(8px);
+}
+.aud-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+}
+
+/* Colored top accent bar */
+.aud-card::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  transition: height 0.25s;
+  z-index: 2;
+}
+.aud-card:hover::before { height:5px; }
+
+.ac-retro::before      { background: linear-gradient(90deg, var(--gold), var(--orange)); }
+.ac-cards::before      { background: linear-gradient(90deg, var(--purple), var(--electric)); }
+.ac-board::before      { background: linear-gradient(90deg, var(--green), var(--sky)); }
+.ac-books::before      { background: linear-gradient(90deg, #C8942A, #E8B84A); }
+.ac-video::before      { background: linear-gradient(90deg, var(--sky), var(--blue)); }
+.ac-trade::before      { background: linear-gradient(90deg, var(--orange), var(--red)); }
+
+/* Card inner */
+.aud-inner {
+  padding: 2rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+}
+
+.aud-icon { font-size: 2.6rem; line-height: 1; display: block; }
+
+.aud-audience {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-top: 0.2rem;
+}
+
+.aud-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+  color: var(--white);
+  line-height: 1.7;
+}
+
+/* Per-card accent on title */
+.ac-retro .aud-title  { color: var(--gold); }
+.ac-cards .aud-title  { color: #CE93D8; }
+.ac-board .aud-title  { color: var(--green); }
+.ac-books .aud-title  { color: #E8C86A; }
+.ac-video .aud-title  { color: var(--sky); }
+.ac-trade .aud-title  { color: var(--orange); }
+
+.aud-desc {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mid);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.aud-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--mid);
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  transition: border-color 0.2s, color 0.2s;
+  width: fit-content;
+}
+.aud-card:hover .aud-cta { color: var(--white); }
+.ac-retro:hover .aud-cta { border-color: var(--gold); }
+.ac-cards:hover .aud-cta { border-color: var(--electric); }
+.ac-board:hover .aud-cta { border-color: var(--green); }
+.ac-books:hover .aud-cta { border-color: #E8C86A; }
+.ac-video:hover .aud-cta { border-color: var(--sky); }
+.ac-trade:hover .aud-cta { border-color: var(--orange); }
+
+/* MTG/Pokémon card is special — slightly larger treatment */
+.ac-cards {
+  grid-row: span 1;
+  background: linear-gradient(135deg, rgba(30,20,50,0.85), rgba(22,32,64,0.75));
+  border-color: rgba(123,63,160,0.35);
+}
+.ac-cards .sanctioned-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.s-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.sb-wpn   { background: rgba(200,168,75,0.12); color: #E8C86A; border: 1px solid rgba(200,168,75,0.3); }
+.sb-poke  { background: rgba(255,215,0,0.1); color: var(--electric); border: 1px solid rgba(255,215,0,0.25); }
+
+/* ── INFO STRIP — Address, hours, socials ── */
+.info-strip {
+  position: relative;
+  z-index: 1;
+  background: rgba(14,22,40,0.8);
+  border-top: 1px solid rgba(245,200,66,0.15);
+  border-bottom: 1px solid rgba(245,200,66,0.15);
+  backdrop-filter: blur(8px);
+  margin-top: 2.5rem;
+}
+.info-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.info-block h4 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+  line-height: 1.8;
+}
+.info-block p {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--mid);
+  line-height: 1.7;
+}
+.info-block a {
+  color: var(--sky);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.info-block a:hover { color: var(--gold); }
+
+/* Map in info strip */
+.map-block {
+  border: 1px solid rgba(245,200,66,0.2);
+  overflow: hidden;
+  border-radius: 4px;
+  position: relative;
+}
+.map-block iframe {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border: none;
+  filter: hue-rotate(195deg) saturate(0.6) brightness(0.75);
+}
+.map-open {
+  position: absolute;
+  bottom: 8px; right: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.map-open:hover { background: var(--orange); color: var(--white); }
+
+/* Socials + Newsletter */
+.social-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+.soc-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 7px 14px;
+  border: 1px solid rgba(245,200,66,0.25);
+  color: var(--mid);
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s;
+}
+.soc-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.nl-form { display: flex; gap: 0.5rem; }
+.nl-form input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(245,200,66,0.2);
+  padding: 8px 12px;
+  color: var(--white);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.nl-form input::placeholder { color: var(--soft); }
+.nl-form input:focus { border-color: var(--gold); }
+.nl-form button {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  padding: 8px 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.45rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.nl-form button:hover { background: var(--orange); color: var(--white); }
+.nl-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* ── SELL & TRADE STRIP ── */
+.trade-strip {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(30,48,112,0.5), rgba(22,32,64,0.6));
+  border-top: 1px solid rgba(126,200,227,0.1);
+  backdrop-filter: blur(6px);
+}
+.trade-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+}
+.trade-text h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.55rem, 1.5vw, 0.8rem);
+  color: var(--gold);
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+.trade-text p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mid);
+  line-height: 1.7;
+  max-width: 680px;
+}
+.trade-items {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.ti {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(245,200,66,0.2);
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ti::before { content:'▸'; color: var(--gold); }
+.trade-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--gold);
+  padding: 13px 26px;
+  border: 2px solid var(--gold);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.52rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 4px 4px 0 rgba(245,200,66,0.2);
+}
+.trade-cta:hover { background: var(--gold); color: var(--ink); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 1;
+  background: rgba(8,14,28,0.95);
+  border-top: 2px solid rgba(245,200,66,0.2);
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250,247,238,0.2);
+}
+footer .hp { color: rgba(245,200,66,0.35); }
+.footer-logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.52rem;
+  color: rgba(245,200,66,0.4);
+  letter-spacing: 0.08em;
+}
+
+/* ── PIXEL STAR ELEMENTS ── */
+.pstar {
+  position: absolute;
+  border-radius: 1px;
+  animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+  from{opacity:0.15;transform:scale(0.8);}
+  to{opacity:0.9;transform:scale(1.3);}
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.reveal.in{opacity:1;transform:none;}
+.d1{transition-delay:0.08s;}
+.d2{transition-delay:0.16s;}
+.d3{transition-delay:0.24s;}
+.d4{transition-delay:0.32s;}
+.d5{transition-delay:0.4s;}
+.d6{transition-delay:0.48s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:880px){
+  .aud-grid{grid-template-columns:1fr 1fr;}
+  .info-inner{grid-template-columns:1fr;}
+  .trade-inner{grid-template-columns:1fr;}
+  .trade-cta{align-self:flex-start;}
+}
+@media(max-width:540px){
+  .aud-grid{grid-template-columns:1fr;}
+  .topbar-left{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- STAR FIELD CANVAS -->
+<canvas id="stars"></canvas>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📍 114 N. Main St · Mount Pleasant, IA</span>
+    <span style="color:rgba(250,247,238,0.25)">|</span>
+    <span style="color:rgba(250,247,238,0.45)">Hours on <span>Facebook</span></span>
+  </div>
+  <div class="topbar-right">
+    <a href="events.html">Events</a>
+    <a href="#info">Contact</a>
+    <a href="https://maps.google.com/?q=114+N+Main+Street+Suite+101+Mount+Pleasant+IA+52641" target="_blank" class="visit-btn">Visit Us</a>
+  </div>
+</div>
+
+<!-- ═══ HERO — LOGO IS EVERYTHING ═══ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <!-- The logo — primary element -->
+  <div class="logo-block">
+    <span class="logo-the">The</span>
+    <span class="logo-retro">RETRO</span>
+    <span class="logo-rabbit-hole">RABBIT HOLE</span>
+    <span class="logo-bunny">🐰</span>
+  </div>
+
+  <p class="hero-tagline">
+    <strong>Mount Pleasant's</strong> game store — video games, board games, trading cards,<br>retro systems, books & collectibles · <strong>Buy · Sell · Trade</strong>
+  </p>
+
+  <div class="category-pips">
+    <span class="cpip">Video Games</span>
+    <span class="cpip">Board Games</span>
+    <span class="cpip">MTG</span>
+    <span class="cpip">Pokémon</span>
+    <span class="cpip">Retro Systems</span>
+    <span class="cpip">Books</span>
+    <span class="cpip">Collectibles</span>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Find your thing</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ AUDIENCE GRID ═══ -->
+<div class="audiences">
+  <div class="grid-label">What brings you in?</div>
+
+  <div class="aud-grid">
+
+    <!-- Retro Gamers -->
+    <a href="#info" class="aud-card ac-retro reveal d1">
+      <div class="aud-inner">
+        <span class="aud-icon">🕹️</span>
+        <span class="aud-audience">For the retro gamer</span>
+        <div class="aud-title">Classic Games<br>& Systems</div>
+        <p class="aud-desc">NES, SNES, N64, Sega, PlayStation and everything in between — cartridges, consoles, controllers, and all the cables you've been hunting for. Tested and ready to play.</p>
+        <span class="aud-cta">Browse the shelf →</span>
+      </div>
+    </a>
+
+    <!-- Card Game People — MTG + Pokémon -->
+    <a href="events.html" class="aud-card ac-cards reveal d2">
+      <div class="aud-inner">
+        <span class="aud-icon">✦⚡</span>
+        <span class="aud-audience">For the card player</span>
+        <div class="aud-title">Magic &<br>Pokémon</div>
+        <p class="aud-desc">Singles, sealed packs, and a full event schedule. We're a sanctioned WPN venue and official Play! Pokémon location — Friday Night Magic, league nights, drafts, and more.</p>
+        <div class="sanctioned-badges">
+          <span class="s-badge sb-wpn">✦ WPN Sanctioned</span>
+          <span class="s-badge sb-poke">⚡ Play! Pokémon</span>
+        </div>
+        <span class="aud-cta">See event schedule →</span>
+      </div>
+    </a>
+
+    <!-- Board Gamers -->
+    <a href="#info" class="aud-card ac-board reveal d3">
+      <div class="aud-inner">
+        <span class="aud-icon">🎲</span>
+        <span class="aud-audience">For the board gamer</span>
+        <div class="aud-title">Board Games<br>& Tabletop</div>
+        <p class="aud-desc">Strategy, party, family, and everything in between. New arrivals mixed with classics. We host game nights too — come play something you've never tried before.</p>
+        <span class="aud-cta">Explore games →</span>
+      </div>
+    </a>
+
+    <!-- Bookworms -->
+    <a href="#info" class="aud-card ac-books reveal d4">
+      <div class="aud-inner">
+        <span class="aud-icon">📚</span>
+        <span class="aud-audience">For the bookworm</span>
+        <div class="aud-title">Books &<br>Guides</div>
+        <p class="aud-desc">Gaming history, strategy guides, sci-fi, fantasy, and unexpected finds. Our book section is a rabbit hole in its own right — you'll leave with something you didn't know you needed.</p>
+        <span class="aud-cta">See what's in →</span>
+      </div>
+    </a>
+
+    <!-- Modern/Current Gen -->
+    <a href="#info" class="aud-card ac-video reveal d5">
+      <div class="aud-inner">
+        <span class="aud-icon">🎮</span>
+        <span class="aud-audience">For the modern gamer</span>
+        <div class="aud-title">Current Gen<br>& New Releases</div>
+        <p class="aud-desc">PS5, Xbox, Switch, and recent titles alongside pre-owned deals. Trade in your beaten games and put that credit toward something new waiting on our shelves.</p>
+        <span class="aud-cta">Check stock →</span>
+      </div>
+    </a>
+
+    <!-- Sell & Trade -->
+    <a href="#trade" class="aud-card ac-trade reveal d6">
+      <div class="aud-inner">
+        <span class="aud-icon">💰</span>
+        <span class="aud-audience">Got stuff to sell?</span>
+        <div class="aud-title">Sell or<br>Trade</div>
+        <p class="aud-desc">Bring in your old games, cards, systems, or boards. Walk out with cash or store credit — your choice. No appointment needed. We pay fair prices, no exceptions.</p>
+        <span class="aud-cta">Learn more →</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ═══ INFO STRIP ═══ -->
+<div class="info-strip reveal" id="info">
+  <div class="info-inner">
+
+    <!-- Address + Map -->
+    <div class="info-block">
+      <h4>Come Find Us</h4>
+      <p>114 N. Main Street, Suite 101<br>Mount Pleasant, IA 52641<br>Downtown — street parking available</p>
+      <div style="margin-top:1rem;">
+        <p>Hours vary — always current on our<br><a href="#">Facebook page</a></p>
+      </div>
+      <div class="map-block" style="margin-top:1rem;">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-91.5680%2C40.9580%2C-91.5460%2C40.9700&layer=mapnik&marker=40.9644%2C-91.5566"
+          title="The Retro Rabbit Hole location"
+          loading="lazy" allowfullscreen>
+        </iframe>
+        <a href="https://maps.google.com/?q=114+N+Main+Street+Suite+101+Mount+Pleasant+IA+52641"
+           target="_blank" rel="noopener" class="map-open">Open in Maps ↗</a>
+      </div>
+    </div>
+
+    <!-- Contact / Socials -->
+    <div class="info-block">
+      <h4>Follow Along</h4>
+      <p style="margin-bottom:1rem;">We post daily — new inventory, deals, event updates, and what just came in.</p>
+      <div class="social-row">
+        <a href="#" class="soc-btn">📘 Facebook</a>
+        <a href="#" class="soc-btn">📸 Instagram</a>
+      </div>
+      <p style="margin-top:1rem; font-size:0.88rem; color:var(--soft);">Questions? Reach out through Facebook Messenger or stop in — we're happy to chat.</p>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="info-block">
+      <h4>Join the Newsletter</h4>
+      <p style="margin-bottom:1.25rem;">New arrivals, upcoming events, and subscriber deals — delivered to your inbox. We send once a week and keep it short.</p>
+      <span class="nl-label">Your email address</span>
+      <div class="nl-form">
+        <input type="email" placeholder="you@email.com">
+        <button>GO</button>
+      </div>
+      <p style="margin-top:0.75rem; font-size:0.82rem; color:var(--soft);">Subscribers get first look at new arrivals before we post publicly.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ SELL & TRADE STRIP ═══ -->
+<div class="trade-strip reveal" id="trade">
+  <div class="trade-inner">
+    <div class="trade-text">
+      <h3>Got games collecting dust?</h3>
+      <p>We buy and trade across every category we carry. Bring in your old games, cards, systems, board games, or books — no appointment needed. Walk out with cash or store credit. We've been on both sides of the counter, and we know what fair looks like.</p>
+      <div class="trade-items">
+        <span class="ti">Video Games</span>
+        <span class="ti">Game Systems</span>
+        <span class="ti">MTG Singles</span>
+        <span class="ti">Pokémon Cards</span>
+        <span class="ti">Board Games</span>
+        <span class="ti">Books</span>
+        <span class="ti">Accessories</span>
+        <span class="ti">Collectibles</span>
+      </div>
+    </div>
+    <a href="#info" class="trade-cta">Get a Quote ▶</a>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span class="footer-logo">THE RETRO RABBIT HOLE</span>
+  <p>© 2026 · 114 N. Main Street, Mount Pleasant, IA · Locally Owned & Operated</p>
+  <p class="hp">Digital presence by HedgePost LLC</p>
+</footer>
+
+<script>
+/* STAR FIELD */
+const c=document.getElementById('stars'),x=c.getContext('2d');
+function rz(){c.width=window.innerWidth;c.height=window.innerHeight;}rz();
+window.addEventListener('resize',rz);
+const COLS=['#F5C842','#7EC8E3','#F4A0B5','#5CC87A','#FAFAFA','#CE93D8'];
+const stars=Array.from({length:90},()=>({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  s:Math.random()*3.5+1.5,
+  c:COLS[Math.floor(Math.random()*COLS.length)],
+  d:Math.random()*Math.PI*2,
+  sp:Math.random()*0.4+0.15
+}));
+function drawStars(){
+  x.clearRect(0,0,c.width,c.height);
+  stars.forEach(s=>{
+    s.d+=0.02;
+    const alpha=0.15+0.6*((Math.sin(s.d)+1)/2);
+    x.fillStyle=s.c.replace(')',`,${alpha})`).replace('rgb','rgba').replace('#','rgba(');
+    // simple hex-to-rgba inline
+    const hex=s.c.slice(1);
+    const r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);
+    x.fillStyle=`rgba(${r},${g},${b},${alpha})`;
+    x.fillRect(s.x-s.s/2,s.y-s.s/2,s.s,s.s);
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>

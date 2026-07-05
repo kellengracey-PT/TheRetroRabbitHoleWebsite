@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | The Retro Rabbit Hole</title>
+
+<!--
+  ═══════════════════════════════════════════════════════════════
+  LIGHTSPEED ECОМ INTEGRATION — DEVELOPER NOTES
+  ═══════════════════════════════════════════════════════════════
+
+  This page is a placeholder for the Lightspeed eCom storefront.
+  When the store catalog is ready to launch, replace this page
+  with the Lightspeed eCom theme template, or embed the
+  Lightspeed buy button / product catalog widget here.
+
+  INTEGRATION STEPS (when ready):
+  ─────────────────────────────────
+  1. In Lightspeed eCom Back Office → Catalog → Products:
+     Populate inventory and assign to Collections (categories).
+
+  2. In Lightspeed eCom Back Office → Design → Themes:
+     This page maps to the Shop/Catalog route.
+     Replace contents below with Lightspeed's product grid template,
+     or use the Lightspeed JavaScript Embed snippet.
+
+  3. Lightspeed Embed Snippet (JS — add inside #ls-product-grid div):
+     <script src="https://app.ecwid.com/script.js?{STORE_ID}&data_platform=code"
+             type="text/javascript" charset="utf-8"></script>
+     <script type="text/javascript">
+       xProductBrowser("categoriesPerRow=3","views=grid(3,3) list(60) table(60)","categoryView=grid","searchView=list","id=my-store-{STORE_ID}");
+     </script>
+     Replace {STORE_ID} with your actual Lightspeed eCom store ID
+     (found in eCom Back Office → Settings → Store Profile).
+
+  4. Collections to configure in Lightspeed:
+     — /collections/video-games
+     — /collections/trading-cards   (MTG + Pokémon)
+     — /collections/board-games
+     — /collections/vinyl-records
+     — /collections/books-guides
+     — /collections/retro-systems
+     — /collections/accessories
+
+  5. After go-live:
+     Remove the .coming-soon section below.
+     Remove this comment block.
+     The #ls-product-grid div becomes the live storefront.
+
+  ═══════════════════════════════════════════════════════════════
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:    #0E1628;
+  --navy2:   #162040;
+  --bg:      #0B1020;
+  --gold:    #F5C842;
+  --orange:  #F08030;
+  --sky:     #7EC8E3;
+  --cream:   #F5F0E4;
+  --ink:     #0E1628;
+  --white:   #FAFAFA;
+  --green:   #5CC87A;
+  --mid:     rgba(250,247,238,0.65);
+  --soft:    rgba(250,247,238,0.38);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ambient background glow */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(245,200,66,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 60%, rgba(126,200,227,0.04) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+
+/* Star scatter */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 15% 22%, rgba(245,200,66,0.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 82% 14%, rgba(126,200,227,0.45) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 45% 78%, rgba(245,200,66,0.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 68% 55%, rgba(126,200,227,0.4) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 65%, rgba(155,111,212,0.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, rgba(92,200,122,0.35) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 10%, rgba(245,200,66,0.35) 0%,transparent 100%),
+    radial-gradient(1px 1px at 8% 88%, rgba(126,200,227,0.3) 0%,transparent 100%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: relative; z-index: 50;
+  background: rgba(14,22,40,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245,200,66,0.15);
+  height: 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+}
+.tb-left {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.56rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--soft);
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.tb-left strong { color: var(--gold); }
+.tb-right { display: flex; align-items: center; gap: 1.25rem; }
+.tb-right a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--soft); text-decoration: none; transition: color 0.2s;
+}
+.tb-right a:hover { color: var(--gold); }
+.tb-visit {
+  background: var(--gold); color: var(--ink) !important;
+  padding: 5px 14px; font-weight: 700; transition: background 0.2s !important;
+}
+.tb-visit:hover { background: var(--orange) !important; color: var(--white) !important; }
+
+/* ── NAV ── */
+nav {
+  position: relative; z-index: 49;
+  background: rgba(14,22,40,0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgba(245,200,66,0.12);
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 0.5rem;
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--soft); transition: color 0.2s;
+}
+.nav-back:hover { color: var(--gold); }
+.nav-back svg { stroke: currentColor; fill: none; stroke-width: 2; }
+.nav-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.58rem; color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.nav-right-links { display: flex; gap: 1.5rem; }
+.nav-right-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--soft); text-decoration: none; transition: color 0.2s;
+}
+.nav-right-links a:hover { color: var(--sky); }
+
+/* ── LIGHTSPEED PRODUCT GRID CONTAINER ──
+   This div is intentionally empty until Lightspeed eCom
+   integration is configured. The JS embed snippet goes here.
+   In production, the .coming-soon section below is removed
+   and this container receives the storefront content.
+   ──────────────────────────────────────────────────────── */
+#ls-product-grid {
+  /* Lightspeed eCom embed target */
+  min-height: 1px;
+  position: relative; z-index: 1;
+}
+
+/* ── COMING SOON SCREEN (remove when store launches) ── */
+.coming-soon {
+  position: relative; z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 100px);
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.cs-bunny {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 1.5rem;
+  animation: bFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+}
+@keyframes bFloat {
+  0%,100%{transform:translateY(0) rotate(-4deg);}
+  50%{transform:translateY(-14px) rotate(4deg);}
+}
+
+.cs-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+}
+.cs-eyebrow::before, .cs-eyebrow::after {
+  content: ''; display: block;
+  width: 36px; height: 1px; background: rgba(245,200,66,0.4);
+}
+
+.cs-headline {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.2rem, 3.5vw, 2.4rem);
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--orange), 0 0 40px rgba(245,200,66,0.2);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+.cs-headline .sky { color: var(--sky); text-shadow: 3px 3px 0 var(--navy2); }
+
+.cs-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 700;
+  color: var(--mid);
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+}
+.cs-sub strong { color: var(--gold); }
+
+/* Progress pill */
+.cs-status {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: rgba(92,200,122,0.1);
+  border: 1px solid rgba(92,200,122,0.35);
+  border-radius: 4px;
+  padding: 10px 20px;
+  margin-bottom: 2.5rem;
+}
+.cs-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100%{box-shadow:0 0 0 0 rgba(92,200,122,0.6);}
+  50%{box-shadow:0 0 0 8px rgba(92,200,122,0);}
+}
+.cs-status-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--green);
+}
+
+/* Category preview pills */
+.cs-categories {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+  margin-bottom: 3rem; max-width: 580px;
+}
+.cs-cat {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid rgba(245,200,66,0.2);
+  color: var(--soft); border-radius: 3px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.cs-cat:hover { border-color: var(--gold); color: var(--gold); }
+
+/* CTA row */
+.cs-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+.btn-primary {
+  background: var(--gold); color: var(--ink);
+  padding: 13px 28px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.52rem; letter-spacing: 0.06em;
+  text-decoration: none; display: inline-block;
+  box-shadow: 4px 4px 0 var(--orange);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--orange); }
+.btn-primary:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--orange); }
+
+.btn-ghost {
+  background: transparent; color: var(--sky);
+  padding: 13px 28px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; display: inline-block;
+  border: 1px solid rgba(126,200,227,0.35);
+  transition: background 0.2s, color 0.2s;
+}
+.btn-ghost:hover { background: rgba(126,200,227,0.08); color: var(--white); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 5;
+  background: rgba(8,13,24,0.9);
+  border-top: 1px solid rgba(245,200,66,0.12);
+  padding: 1.25rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.75rem;
+}
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.5rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(250,247,238,0.2);
+}
+.f-hp { color: rgba(245,200,66,0.3); }
+.f-logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.46rem; color: rgba(245,200,66,0.35); letter-spacing: 0.08em;
+}
+
+@media(max-width:600px){
+  .tb-left { display: none; }
+  .nav-right-links { display: none; }
+  .cs-headline { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <span>📍 <strong>114 N. Main St</strong> · Mount Pleasant, IA</span>
+    <span>Hours on Facebook</span>
+  </div>
+  <div class="tb-right">
+    <a href="index.html">Home</a>
+    <a href="events-mtg.html">MTG Events</a>
+    <a href="events-poke.html">Pokémon Events</a>
+    <a href="https://maps.google.com/?q=114+N+Main+Street+Suite+101+Mount+Pleasant+IA+52641" target="_blank" class="tb-visit">Visit Us</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to store
+  </a>
+  <span class="nav-title">SHOP</span>
+  <div class="nav-right-links">
+    <a href="trade.html">Sell & Trade</a>
+    <a href="#info">Contact</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     LIGHTSPEED ECОМ EMBED TARGET
+     Replace .coming-soon with live storefront content.
+     Populate this div with the Lightspeed JS snippet
+     when catalog is configured and ready to launch.
+     ══════════════════════════════════════════════ -->
+<div id="ls-product-grid">
+  <!-- Lightspeed eCom product catalog renders here -->
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     COMING SOON — VISIBLE TO VISITORS UNTIL LAUNCH
+     Remove this entire section when the store goes live.
+     ══════════════════════════════════════════════ -->
+<div class="coming-soon">
+
+  <span class="cs-bunny">🐰</span>
+
+  <div class="cs-eyebrow">Online Store</div>
+
+  <h1 class="cs-headline">
+    Coming<br>
+    <span class="sky">Soon</span>
+  </h1>
+
+  <p class="cs-sub">
+    We're stocking the shelves. Our online store is on its way —
+    for now, <strong>come find us in person</strong> at
+    114 N. Main Street in downtown Mount Pleasant.
+  </p>
+
+  <div class="cs-status">
+    <div class="cs-dot"></div>
+    <span class="cs-status-text">Store open · Online shop launching soon</span>
+  </div>
+
+  <div class="cs-categories">
+    <span class="cs-cat">Video Games</span>
+    <span class="cs-cat">Trading Cards</span>
+    <span class="cs-cat">Board Games</span>
+    <span class="cs-cat">Vinyl & Records</span>
+    <span class="cs-cat">Books & Guides</span>
+    <span class="cs-cat">Retro Systems</span>
+    <span class="cs-cat">Accessories</span>
+    <span class="cs-cat">Collectibles</span>
+  </div>
+
+  <div class="cs-ctas">
+    <a href="https://maps.google.com/?q=114+N+Main+Street+Suite+101+Mount+Pleasant+IA+52641"
+       target="_blank" rel="noopener"
+       class="btn-primary">Get Directions ▶</a>
+    <a href="index.html" class="btn-ghost">← Back to Home</a>
+  </div>
+
+</div>
+<!-- END COMING SOON -->
+
+
+<!-- FOOTER -->
+<footer id="info">
+  <span class="f-logo">THE RETRO RABBIT HOLE</span>
+  <p>© 2026 · 114 N. Main Street, Mount Pleasant, IA · Locally Owned & Operated</p>
+  <p class="f-hp">Digital presence by HedgePost LLC</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Retro Rabbit Hole — Your Digital Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:#F5C842;--orange:#F08030;--navy:#1A2A5E;
+    --blue:#2E4BA8;--sky:#7EC8E3;--green:#5CC87A;
+    --red:#E04040;--dark:#0D1525;--white:#FAFAFA;
+    --card:#1E3070;--purple:#9B6FD4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--dark);color:var(--white);font-family:'Nunito',sans-serif;line-height:1.75;}
+  .page{max-width:900px;margin:0 auto;padding:3rem 2rem 6rem;}
+
+  h1{font-family:'Press Start 2P',monospace;font-size:1.1rem;color:var(--gold);text-shadow:3px 3px 0 var(--orange);margin-bottom:.5rem;line-height:1.8;}
+  h2{font-family:'Press Start 2P',monospace;font-size:.72rem;color:var(--sky);margin:3rem 0 1.2rem;line-height:1.8;border-bottom:2px solid rgba(126,200,227,.2);padding-bottom:.6rem;}
+  h3{font-weight:900;font-size:1.05rem;color:var(--gold);margin:1.5rem 0 .5rem;}
+  h4{font-weight:800;font-size:.95rem;color:var(--sky);margin:1rem 0 .4rem;}
+  p{margin-bottom:1rem;font-size:1rem;color:rgba(255,255,255,.88);}
+  li{margin-bottom:.6rem;font-size:1rem;color:rgba(255,255,255,.88);}
+  ul,ol{padding-left:1.5rem;margin-bottom:1rem;}
+  strong{color:var(--white);}
+
+  .cover{text-align:center;padding:4rem 0 3rem;border-bottom:3px solid var(--gold);margin-bottom:3rem;}
+  .cover .label{font-family:'Press Start 2P',monospace;font-size:.5rem;color:var(--orange);letter-spacing:4px;margin-bottom:1.5rem;display:block;}
+  .cover .subtitle{font-size:1.25rem;font-weight:700;color:rgba(255,255,255,.75);margin-top:1rem;line-height:1.7;}
+  .cover .date{font-family:'Press Start 2P',monospace;font-size:.45rem;color:rgba(255,255,255,.4);margin-top:1.2rem;}
+  .cover .version{display:inline-block;background:var(--navy);border:2px solid var(--gold);border-radius:6px;padding:5px 16px;font-family:'Press Start 2P',monospace;font-size:.45rem;color:var(--gold);margin-top:1.2rem;}
+
+  .card{background:var(--card);border:2px solid rgba(245,200,66,.2);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;}
+  .card.sky{border-color:rgba(126,200,227,.4);}
+  .card.green{border-color:rgba(92,200,122,.4);}
+  .card.orange{border-color:rgba(240,128,48,.45);}
+  .card.purple{border-color:rgba(155,111,212,.45);}
+  .card.gold{border-color:rgba(245,200,66,.5);background:rgba(245,200,66,.07);}
+
+  table{width:100%;border-collapse:collapse;margin:1rem 0;}
+  th{background:var(--navy);color:var(--gold);font-family:'Press Start 2P',monospace;font-size:.42rem;padding:11px 10px;text-align:left;letter-spacing:1px;}
+  td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.07);font-size:.95rem;vertical-align:top;}
+  tr:hover td{background:rgba(255,255,255,.03);}
+  tr.total td{color:var(--gold);font-weight:900;border-top:2px solid var(--gold);}
+
+  .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1rem;margin:1rem 0;}
+  .metric{background:rgba(0,0,0,.35);border:2px solid rgba(245,200,66,.3);border-radius:8px;padding:1.1rem;text-align:center;}
+  .metric-val{font-family:'Press Start 2P',monospace;font-size:.8rem;color:var(--gold);display:block;margin-bottom:.5rem;}
+  .metric-label{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.6);}
+
+  .tag{display:inline-block;padding:4px 11px;border-radius:20px;font-size:.75rem;font-weight:700;margin:0 4px 5px 0;}
+  .tg{background:rgba(245,200,66,.15);color:var(--gold);border:1px solid var(--gold);}
+  .ts{background:rgba(126,200,227,.12);color:var(--sky);border:1px solid var(--sky);}
+  .tn{background:rgba(92,200,122,.12);color:var(--green);border:1px solid var(--green);}
+  .to{background:rgba(240,128,48,.15);color:var(--orange);border:1px solid var(--orange);}
+  .tp{background:rgba(155,111,212,.15);color:var(--purple);border:1px solid var(--purple);}
+
+  /* WEEK CARDS */
+  .week-card{background:var(--card);border:2px solid rgba(245,200,66,.15);border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:1rem;display:grid;grid-template-columns:95px 1fr auto;gap:1rem;align-items:start;}
+  .week-card:hover{border-color:rgba(245,200,66,.45);}
+  .week-num{font-family:'Press Start 2P',monospace;font-size:.48rem;color:var(--gold);background:var(--navy);border-radius:6px;padding:.65rem;text-align:center;line-height:1.9;}
+  .week-content h4{margin:0 0 .35rem;color:var(--white);font-size:1rem;}
+  .week-content p.meeting-note{margin:0 0 .4rem;font-size:.85rem;color:var(--sky);font-weight:700;}
+  .week-content ul{margin:.3rem 0 0;padding-left:1.2rem;}
+  .week-content ul li{font-size:.9rem;color:rgba(255,255,255,.8);margin-bottom:.25rem;}
+  .week-hours{font-family:'Press Start 2P',monospace;font-size:.48rem;color:var(--green);white-space:nowrap;background:rgba(92,200,122,.1);border:1px solid rgba(92,200,122,.3);border-radius:6px;padding:7px 10px;text-align:center;line-height:1.8;}
+  .month-header{font-family:'Press Start 2P',monospace;font-size:.58rem;color:var(--sky);padding:1.2rem 0 .6rem;border-bottom:1px solid rgba(126,200,227,.2);margin-bottom:1rem;}
+
+  /* IMPACT PULSE */
+  .impact-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.2rem 0;}
+  .impact-box{background:linear-gradient(135deg,rgba(30,48,112,.9),rgba(46,75,168,.5));border:2px solid rgba(245,200,66,.3);border-radius:10px;padding:1.2rem;text-align:center;}
+  .impact-box .i-icon{font-size:2rem;display:block;margin-bottom:.5rem;}
+  .impact-box .i-val{font-family:'Press Start 2P',monospace;font-size:.75rem;color:var(--gold);display:block;margin-bottom:.35rem;}
+  .impact-box .i-label{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.65);}
+
+  /* MEETING BOX */
+  .meeting-box{background:linear-gradient(135deg,rgba(30,48,112,.9),rgba(46,75,168,.5));border:3px solid var(--gold);border-radius:12px;padding:2rem;text-align:center;margin:1.5rem 0;}
+  .meeting-box .time{font-family:'Press Start 2P',monospace;font-size:1.5rem;color:var(--gold);text-shadow:3px 3px 0 var(--orange);display:block;margin-bottom:.5rem;}
+  .meeting-box .day{font-family:'Press Start 2P',monospace;font-size:.6rem;color:var(--sky);letter-spacing:3px;}
+
+  /* AWESOME CARDS */
+  .awesome-card{background:linear-gradient(135deg,#1a1040 0%,var(--card) 100%);border:2px solid rgba(155,111,212,.4);border-radius:12px;padding:1.5rem;margin-bottom:1rem;display:flex;gap:1.2rem;align-items:flex-start;}
+  .awesome-icon{font-size:2.2rem;flex-shrink:0;}
+  .awesome-body h4{font-weight:900;font-size:1rem;color:var(--purple);margin-bottom:.3rem;}
+  .awesome-body p{font-size:.92rem;color:rgba(255,255,255,.78);margin:0;}
+
+  /* STEP BLOCKS */
+  .step-block{display:flex;gap:1.2rem;margin-bottom:1.2rem;align-items:flex-start;}
+  .step-num{flex-shrink:0;width:40px;height:40px;background:var(--gold);color:var(--dark);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:.65rem;}
+  .step-body h4{margin:0 0 .3rem;color:var(--white);font-size:1rem;}
+  .step-body p{margin:0;font-size:.92rem;color:rgba(255,255,255,.75);}
+
+  /* THIS WEEK HIGHLIGHT */
+  .this-week-card{background:linear-gradient(135deg,rgba(92,200,122,.12),rgba(30,48,112,.8));border:3px solid var(--green);border-radius:12px;padding:1.8rem;margin-bottom:1.5rem;}
+  .this-week-card h3{color:var(--green);margin-top:0;}
+  .this-week-card li{color:rgba(255,255,255,.9);}
+
+  .print-note{font-family:'Press Start 2P',monospace;font-size:.45rem;color:rgba(255,255,255,.2);text-align:center;margin-top:4rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08);}
+
+  @media(max-width:620px){.week-card{grid-template-columns:1fr;}.week-hours{justify-self:start;}.impact-row{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <span class="label">◀ PRESENTED BY HEDGEPOST LLC ▶</span>
+    <h1>THE RETRO<br>RABBIT HOLE</h1>
+    <div class="subtitle">Your Digital Growth Plan<br>Website · Social Media · Newsletter · Advertising</div>
+    <div class="date">MARCH 2026 · HEDGEPOST LLC</div>
+    <div class="version">YOUR COPY</div>
+  </div>
+
+  <!-- TOC -->
+  <div class="card">
+    <h3 style="margin-top:0;">What's Inside</h3>
+    <ol style="columns:2;column-gap:2rem;">
+      <li>The Big Picture</li>
+      <li>What's Happening Right Now</li>
+      <li>Your Website</li>
+      <li>Facebook &amp; Instagram</li>
+      <li>Your Newsletter</li>
+      <li>Paid Advertising</li>
+      <li>Weekly Meetings</li>
+      <li>Your 90-Day Plan</li>
+      <li>How We Measure Success</li>
+      <li>YouTube — Phase 2</li>
+      <li>Big Ideas for the Road Ahead</li>
+    </ol>
+  </div>
+
+
+  <!-- 01 THE BIG PICTURE -->
+  <h2>01. THE BIG PICTURE</h2>
+  <p>The Retro Rabbit Hole is something special — a passion-driven, community-centered store in downtown Mount Pleasant that sells video games, board games, trading cards, retro systems, books, and collectibles. There's nothing else like it for miles.</p>
+  <p>The opportunity in front of you is real. Gaming and collecting communities are enormous online, and they actively seek out local shops to discover, buy from, and champion. With the right digital presence, Mount Pleasant becomes a destination — not just for locals, but for collectors across Iowa and beyond.</p>
+  <p><strong>HedgePost handles the digital work so you can focus on what you do best: running the store and sharing your love of gaming with every customer who walks through the door.</strong></p>
+
+  <div class="card green">
+    <div>
+      <span class="tag tg">448 Facebook Followers — Strong Start</span>
+      <span class="tag ts">Daily Posting — Already Happening</span>
+      <span class="tag tn">Lightspeed POS &amp; Website — Ready to Go</span>
+      <span class="tag to">Domain Registered &amp; Locked In</span>
+      <span class="tag tg">Buy/Sell/Trade — Brings Customers In</span>
+    </div>
+  </div>
+
+  <h3>What HedgePost Does for You</h3>
+  <p>We take care of the behind-the-scenes work — keeping your website current, managing your advertising, producing your newsletter, tracking what's working, and meeting with you every Wednesday morning to keep you in the loop. You'll always know what's going on, without having to do it yourself.</p>
+  <p>Our commitment is <strong>2–3 hours of focused work per week</strong> on your behalf — enough to move the needle consistently without overcomplicating things.</p>
+
+
+  <!-- 02 WHAT'S HAPPENING RIGHT NOW -->
+  <h2>02. WHAT'S HAPPENING RIGHT NOW</h2>
+  <p>We haven't been waiting to get started. Here's what's already underway this week:</p>
+
+  <div class="this-week-card">
+    <h3>🟢 This Week — Late March 2026</h3>
+    <ul>
+      <li><strong>WPN Application (Wizards Play Network)</strong> — We're submitting your application to become an officially sanctioned Magic: The Gathering venue this week. This opens your store to competitive players from across the region.</li>
+      <li><strong>Pokémon Play! Application</strong> — Your application to host sanctioned Pokémon events is going in simultaneously. These two programs together establish The Retro Rabbit Hole as a serious game hub.</li>
+      <li><strong>Store Walkthrough Video</strong> — We're planning to film your store tour video as soon as your sign is installed. This will be the anchor piece of content for your social media and website.</li>
+      <li><strong>Website Ready to Launch</strong> — Your website is built and ready. <strong>We're targeting this Friday for go-live.</strong> Once your Lightspeed back-end access is confirmed, HedgePost handles the deployment — you just approve before it goes live.</li>
+    </ul>
+  </div>
+
+
+  <!-- 03 YOUR WEBSITE -->
+  <h2>03. YOUR WEBSITE</h2>
+  <p>Your website is already designed and waiting. It's built in the same visual style as your brand — the retro look, your colors, your mascot. It works beautifully on phones and computers alike.</p>
+
+  <h3>What Your Website Includes</h3>
+  <table>
+    <tr><th>Section</th><th>What It Does for You</th></tr>
+    <tr><td><strong>Home Page</strong></td><td>Your storefront online — introduces the store, shows categories, highlights events and deals</td></tr>
+    <tr><td><strong>Shop</strong></td><td>Your Lightspeed inventory displayed online — customers can browse and buy from anywhere</td></tr>
+    <tr><td><strong>Sell &amp; Trade</strong></td><td>Explains your buy/sell/trade process and lets people reach out before they come in</td></tr>
+    <tr><td><strong>Events</strong></td><td>Upcoming tournaments, game nights, and special events listed in one place</td></tr>
+    <tr><td><strong>About</strong></td><td>Your story, your passion, your location</td></tr>
+    <tr><td><strong>Contact</strong></td><td>Address, hours, map, and newsletter sign-up</td></tr>
+    <tr><td><strong>Blog</strong></td><td>Articles written by HedgePost that help people find you on Google</td></tr>
+  </table>
+
+  <h3>The Lightspeed Advantage</h3>
+  <p>Because your website runs on Lightspeed — the same system as your store — <strong>your inventory updates automatically.</strong> When you add something to your POS, it can appear on your website. No double-entry, no separate system to maintain. HedgePost handles the technical setup; you just run your store.</p>
+
+  <div class="card sky">
+    <h3 style="margin-top:0;">🚀 Launch Target: This Friday</h3>
+    <p>The site is built. We need brief access to your Lightspeed back office to connect everything and publish. HedgePost does this entirely — we'll show you a preview first, and nothing goes live until you say so. From your side, it's just a quick approval.</p>
+  </div>
+
+  <h3>Helping People Find You on Google</h3>
+  <p>We'll make sure your store shows up when people in the area search for what you sell. A few things we'll put in place right away:</p>
+  <ul>
+    <li><strong>Google Business Profile</strong> — Your free listing on Google Maps and Search. We optimize it fully, add photos regularly, and respond to reviews on your behalf. This is often the first thing a new customer sees.</li>
+    <li><strong>Search-friendly articles</strong> — HedgePost writes two short articles per month for your blog. Things like "Best Retro Games to Collect" or "How to Get the Most for Your Old Games." These help people find your store when they're searching online, even from other cities.</li>
+    <li><strong>Target: 50 Google reviews by Month 6.</strong> We'll help you collect them with a simple in-store prompt.</li>
+  </ul>
+
+
+  <!-- 04 SOCIAL MEDIA -->
+  <h2>04. FACEBOOK &amp; INSTAGRAM</h2>
+  <p>You're already posting to Facebook every day — that's a genuine head start that most new businesses don't have. Our job is to make that effort work harder and extend your reach to Instagram at the same time.</p>
+
+  <h3>Facebook — Your Local Anchor</h3>
+  <p>Facebook remains the most effective channel for local buy/sell/trade in small communities. Your 448 followers are real, local people who care about what you post. We'll keep building on that foundation with:</p>
+  <ul>
+    <li>New arrivals posts with photos and prices — the single biggest driver of foot traffic</li>
+    <li>Facebook Events for every tournament, game night, and special occasion</li>
+    <li>Facebook Marketplace listings for high-value individual items</li>
+    <li>Responding to every comment to keep the community engaged</li>
+  </ul>
+
+  <h3>Instagram — Reaching New People</h3>
+  <p>Instagram is how you reach people who haven't found you yet. We connect your Facebook and Instagram accounts so most posts appear on both with one step. Instagram's short videos (called Reels) get shown to new audiences automatically — it's a great way to introduce the store to people nearby who just haven't heard of you yet.</p>
+
+  <h3>What to Post — A Simple Formula</h3>
+  <table>
+    <tr><th>Type of Post</th><th>How Often</th><th>Why It Works</th></tr>
+    <tr><td><strong>New Arrivals</strong></td><td>40% of posts</td><td>Shows what's in stock — brings people in</td></tr>
+    <tr><td><strong>Events &amp; Community</strong></td><td>20% of posts</td><td>Builds your following and fills your events</td></tr>
+    <tr><td><strong>Fun Facts &amp; Nostalgia</strong></td><td>20% of posts</td><td>Gets shared — reaches people you haven't met yet</td></tr>
+    <tr><td><strong>Behind the Scenes</strong></td><td>10% of posts</td><td>Builds trust and shows your personality</td></tr>
+    <tr><td><strong>Deals &amp; Specials</strong></td><td>10% of posts</td><td>Drives immediate visits and purchases</td></tr>
+  </table>
+
+  <div class="card green">
+    <h3 style="margin-top:0;">Your Time Commitment Is Minimal</h3>
+    <p>HedgePost delivers a weekly content plan with suggested captions every Wednesday. Your spontaneous new arrivals posts stay exactly as-is — you're already great at those. The planned content fills in around them. Your daily posting habit is preserved; we just make it more strategic.</p>
+  </div>
+
+
+  <!-- 05 NEWSLETTER -->
+  <h2>05. YOUR NEWSLETTER</h2>
+  <p>Email is one of the most powerful tools a store like yours can have. Unlike social media — where the algorithm decides who sees your posts — an email goes directly to people who asked to hear from you. It's your most direct line to your best customers.</p>
+
+  <h3>Building Your List</h3>
+  <p>We'll collect email addresses through several natural touchpoints:</p>
+  <div class="step-block">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>Your Website</h4>
+      <p>A newsletter sign-up is built into your homepage and contact page. Every website visitor sees it.</p>
+    </div>
+  </div>
+  <div class="step-block">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>At Checkout</h4>
+      <p>After a sale or trade, a quick "Want us to let you know when new stuff comes in?" is all it takes. Lightspeed POS makes it easy to save their email right there.</p>
+    </div>
+  </div>
+  <div class="step-block">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>At Events</h4>
+      <p>A simple sign-up sheet at every tournament or game night. These are your most engaged customers — they'll want to stay in the loop.</p>
+    </div>
+  </div>
+  <div class="step-block">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>On Social Media</h4>
+      <p>Once a month, we post something like: "Sign up for our email list and get first look at new arrivals before anyone else." Collectors love early access.</p>
+    </div>
+  </div>
+  <div class="step-block">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h4>Trade-In Perk</h4>
+      <p>When someone brings in a collection to sell or trade, offer a small bonus — an extra 5% store credit — for joining the list. Captures your highest-value repeat customers.</p>
+    </div>
+  </div>
+
+  <h3>Two Simple Emails, on a Steady Schedule</h3>
+
+  <h4>Every Friday — "What's New This Week"</h4>
+  <div class="card">
+    <p>A short, friendly email showing what came in that week. A few photos, a few prices, any upcoming events. That's it. People open it because they genuinely want to know what's in the store.</p>
+    <p><strong>HedgePost builds and maintains the email template.</strong> Each week, we drop in the photos and details — or we can walk you through it if you'd like to handle it yourself. Takes about 30 minutes.</p>
+  </div>
+
+  <h4>Last Tuesday of Each Month — "The Rabbit Hole Digest"</h4>
+  <div class="card sky">
+    <p>A slightly longer monthly roundup: upcoming events, a personal pick from the store, a trade-in spotlight ("looking to buy more of X this month"), and a small subscriber-only deal. This one builds loyalty and gives people a reason to stay subscribed.</p>
+    <p><strong>HedgePost writes a full draft and sends it to you for a quick review.</strong> Your only job is to read it, make any personal notes you want to add, and give us the go-ahead. Takes you about 15 minutes.</p>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric"><span class="metric-val">40%+</span><span class="metric-label">Expected open rate (national average is 22%)</span></div>
+    <div class="metric"><span class="metric-val">500</span><span class="metric-label">Email subscriber goal by Month 6</span></div>
+    <div class="metric"><span class="metric-val">2×/mo</span><span class="metric-label">Consistent sends build trust over time</span></div>
+  </div>
+
+
+  <!-- 06 ADVERTISING -->
+  <h2>06. PAID ADVERTISING — $300/MONTH</h2>
+  <p>A small, well-managed advertising budget goes a long way. Every dollar is spent with a clear goal — we're not guessing. Here's exactly how your $300/month is allocated:</p>
+
+  <table>
+    <tr><th>Where</th><th>Monthly Budget</th><th>What It Does</th></tr>
+    <tr><td><strong>Facebook &amp; Instagram — Always-On</strong></td><td>$75</td><td>Keeps your store visible to people within 50 miles who have gaming and hobby interests</td></tr>
+    <tr><td><strong>Facebook &amp; Instagram — Events</strong></td><td>$75</td><td>Promotes each tournament or event specifically — drives sign-ups and attendance</td></tr>
+    <tr><td><strong>Facebook &amp; Instagram — Retargeting</strong></td><td>$50</td><td>Re-engages people who visited your website or Facebook page but haven't come in yet</td></tr>
+    <tr><td><strong>Google Search Ads</strong></td><td>$75</td><td>Appears at the top of Google when someone searches "sell video games near me" or "buy retro games Iowa"</td></tr>
+    <tr><td><strong>Design &amp; Tools</strong></td><td>$25</td><td>Professional design software for creating your ads and graphics</td></tr>
+    <tr class="total"><td>Total</td><td>$300/mo</td><td></td></tr>
+  </table>
+
+  <div class="card gold">
+    <h3 style="margin-top:0;">A Note on Google Ads</h3>
+    <p>The Google ads are especially valuable for your buy/sell/trade side of the business. When someone in Iowa is ready to sell their old game collection, they search Google first. Your store can be the first thing they see — and that customer walks through your door the same day.</p>
+  </div>
+
+
+  <!-- 07 WEEKLY MEETINGS -->
+  <h2>07. YOUR WEEKLY CHECK-IN</h2>
+  <p>Every Wednesday morning, we sit down together for one hour. This is your dedicated time with HedgePost — no wondering what's happening, no surprises. You'll always know exactly where things stand.</p>
+
+  <div class="meeting-box">
+    <span class="day">◀ YOUR STANDING MEETING ▶</span>
+    <span class="time">WED 9AM</span>
+    <p style="color:rgba(255,255,255,.75);font-size:1rem;margin:.5rem 0 0;">Every Wednesday · 9:00–10:00 AM · One Hour</p>
+  </div>
+
+  <h3>What We Cover Each Week</h3>
+  <table>
+    <tr><th>Time</th><th>What Happens</th></tr>
+    <tr><td>First 10 min</td><td>You tell us how the week went — what came in, what's on your mind, anything you want us to know</td></tr>
+    <tr><td>Next 15 min</td><td>We show you anything we completed — new ads, draft emails, website updates, reports</td></tr>
+    <tr><td>Next 15 min</td><td>We walk through last week's numbers — how many people saw your posts, visited your site, opened your email</td></tr>
+    <tr><td>Next 10 min</td><td>We plan the coming week — upcoming posts, events to promote, anything seasonal</td></tr>
+    <tr><td>Last 10 min</td><td>Open time — questions, ideas, anything else</td></tr>
+  </table>
+
+  <div class="card sky">
+    <p>After every meeting, you'll receive a brief written summary of what we discussed and what we're working on next. Nothing falls through the cracks, and you always have a record of where things stand.</p>
+  </div>
+
+
+  <!-- 08 90-DAY PLAN -->
+  <h2>08. YOUR 90-DAY PLAN</h2>
+  <p>Here's a clear picture of what we're doing and when. Every Wednesday meeting is built in. Hours shown reflect HedgePost's time — your time commitment each week is minimal.</p>
+
+  <div class="month-header">▶ APRIL 2026 — GETTING STARTED</div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 1<br>APR 1–6</div>
+    <div class="week-content">
+      <h4>Launch Week</h4>
+      <p class="meeting-note">Wed 4/2 — First official meeting · Kickoff</p>
+      <ul>
+        <li>Website goes live on your domain (Friday target)</li>
+        <li>WPN &amp; Pokémon Play! applications submitted</li>
+        <li>Instagram account created and connected to Facebook</li>
+        <li>Email list platform set up and connected to your website</li>
+        <li>Google Business Profile fully set up for Mount Pleasant</li>
+      </ul>
+    </div>
+    <div class="week-hours">~6 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 2<br>APR 7–13</div>
+    <div class="week-content">
+      <h4>Advertising Launches</h4>
+      <p class="meeting-note">Wed 4/9 — Review website live, see first ad proposals</p>
+      <ul>
+        <li>First Facebook &amp; Instagram ad campaigns go live</li>
+        <li>Google Search ads set up and running</li>
+        <li>First weekly email template created and ready</li>
+        <li>Two-week social media content calendar delivered</li>
+      </ul>
+    </div>
+    <div class="week-hours">~5 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 3<br>APR 14–20</div>
+    <div class="week-content">
+      <h4>First Email + Content Flow</h4>
+      <p class="meeting-note">Wed 4/16 — Review first newsletter draft, social calendar</p>
+      <ul>
+        <li>First "New Arrivals" email delivered to your growing list</li>
+        <li>Store walkthrough video filmed and edited (pending sign install)</li>
+        <li>Next two weeks of social content planned and scheduled</li>
+        <li>First blog article published to help with Google search</li>
+      </ul>
+    </div>
+    <div class="week-hours">~5 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 4<br>APR 21–27</div>
+    <div class="week-content">
+      <h4>First Month Wrap-Up</h4>
+      <p class="meeting-note">Wed 4/23 — See your first monthly numbers report</p>
+      <ul>
+        <li>Monthly "Rabbit Hole Digest" email sent</li>
+        <li>First look at how the ads are performing — any early adjustments</li>
+        <li>May content calendar delivered</li>
+        <li>Google review strategy introduced — QR card for the counter</li>
+      </ul>
+    </div>
+    <div class="week-hours">~3 hrs<br>HP time</div>
+  </div>
+
+  <div class="month-header">▶ MAY 2026 — FINDING WHAT WORKS</div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 5<br>APR 28–MAY 4</div>
+    <div class="week-content">
+      <h4>Event Promotion + April Report</h4>
+      <p class="meeting-note">Wed 4/30 — Full Month 1 report presented</p>
+      <ul>
+        <li>Month 1 results summary — what worked, what we're adjusting</li>
+        <li>First event-specific ad campaign set up</li>
+        <li>Fresh photos added to Google Business Profile</li>
+        <li>May social calendar delivered</li>
+      </ul>
+    </div>
+    <div class="week-hours">~3 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 6<br>MAY 5–11</div>
+    <div class="week-content">
+      <h4>Smarter Advertising</h4>
+      <p class="meeting-note">Wed 5/7 — Ad performance update, first Google search report</p>
+      <ul>
+        <li>Retargeting ads launched (reaching people who visited your site but haven't come in)</li>
+        <li>First report on which Google searches are finding your store</li>
+        <li>Second blog article published</li>
+        <li>Weekly email + social content on schedule</li>
+      </ul>
+    </div>
+    <div class="week-hours">~3 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 7<br>MAY 12–18</div>
+    <div class="week-content">
+      <h4>Online Shop Review</h4>
+      <p class="meeting-note">Wed 5/14 — Walk through how your online store looks to customers</p>
+      <ul>
+        <li>Review how your Lightspeed inventory is displaying online</li>
+        <li>Suggestions for improving how products are organized</li>
+        <li>Weekly email + social calendar on schedule</li>
+      </ul>
+    </div>
+    <div class="week-hours">~2 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 8<br>MAY 19–25</div>
+    <div class="week-content">
+      <h4>Two-Month Check-In</h4>
+      <p class="meeting-note">Wed 5/21 — Two-month performance review + fresh ad creative</p>
+      <ul>
+        <li>Review of 8 weeks of data — doubling down on what's working</li>
+        <li>Fresh ad images and copy rolled out</li>
+        <li>Third blog article published</li>
+        <li>June content calendar delivered</li>
+      </ul>
+    </div>
+    <div class="week-hours">~3 hrs<br>HP time</div>
+  </div>
+
+  <div class="month-header">▶ JUNE 2026 — GROWING STRONG</div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 9<br>MAY 26–JUN 1</div>
+    <div class="week-content">
+      <h4>Summer Planning</h4>
+      <p class="meeting-note">Wed 5/28 — May report + summer event and promo plan</p>
+      <ul>
+        <li>Month 2 results summary</li>
+        <li>Summer promotional calendar proposed (June–August events and deals)</li>
+        <li>Monthly digest email sent</li>
+      </ul>
+    </div>
+    <div class="week-hours">~3 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 10<br>JUN 2–8</div>
+    <div class="week-content">
+      <h4>Google Reviews Push</h4>
+      <p class="meeting-note">Wed 6/4 — Google review progress, search ranking update</p>
+      <ul>
+        <li>Summer-themed blog article published</li>
+        <li>In-store Google Review prompt card designed and printed</li>
+        <li>Google Business Profile updated for summer hours</li>
+        <li>Weekly email + social on schedule</li>
+      </ul>
+    </div>
+    <div class="week-hours">~3 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 11<br>JUN 9–15</div>
+    <div class="week-content">
+      <h4>Website Refresh</h4>
+      <p class="meeting-note">Wed 6/11 — Updated website sections reviewed, email list update</p>
+      <ul>
+        <li>Homepage updated with current featured items</li>
+        <li>Events page refreshed with summer calendar</li>
+        <li>Email list growth reviewed — any adjustments to sign-up strategy</li>
+        <li>Fresh ad creative for Month 3</li>
+      </ul>
+    </div>
+    <div class="week-hours">~2 hrs<br>HP time</div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num">WEEK 12<br>JUN 16–22</div>
+    <div class="week-content">
+      <h4>90-Day Review + What's Next</h4>
+      <p class="meeting-note">Wed 6/18 — Full 90-day results + YouTube Phase 2 preview</p>
+      <ul>
+        <li>Complete 90-day results report — all channels, all goals</li>
+        <li>Preview of YouTube plan for Month 4 and beyond</li>
+        <li>Any budget or strategy adjustments recommended</li>
+        <li>Fifth blog article + July content calendar</li>
+      </ul>
+    </div>
+    <div class="week-hours">~3 hrs<br>HP time</div>
+  </div>
+
+  <div class="card green" style="margin-top:1.5rem;">
+    <h3 style="margin-top:0;">HedgePost Hours at a Glance</h3>
+    <table>
+      <tr><th>Period</th><th>Avg. Weekly Hours</th><th>Focus</th></tr>
+      <tr><td>April (setup month)</td><td>~5 hrs/week</td><td>Launching everything — higher upfront investment</td></tr>
+      <tr><td>May–June (ongoing)</td><td>~2–3 hrs/week</td><td>Content, ads, reporting, optimization</td></tr>
+    </table>
+    <p style="margin-top:.75rem;color:rgba(255,255,255,.7);font-size:.9rem;">April involves more time because we're building from scratch. Once everything is running, 2–3 hours per week keeps the whole machine moving.</p>
+  </div>
+
+
+  <!-- 09 MEASURING SUCCESS -->
+  <h2>09. HOW WE MEASURE SUCCESS</h2>
+  <p>Every Wednesday, we'll bring you a simple one-page snapshot of how things are going. No spreadsheets, no jargon — just clear numbers that tell the story of your store's growing reach.</p>
+
+  <h3>The Numbers We Track for You</h3>
+  <p>These are the tools that feed our weekly reports — all free, all running in the background without any effort on your part:</p>
+  <ul>
+    <li><strong>Google Analytics</strong> — How many people visited your website and where they came from</li>
+    <li><strong>Google Search Console</strong> — What people searched to find you on Google</li>
+    <li><strong>Meta Business Suite</strong> — How many people saw and interacted with your Facebook and Instagram posts</li>
+    <li><strong>Mailchimp</strong> — How many people opened your emails and clicked through</li>
+    <li><strong>Google Business Profile</strong> — How many people searched for you and asked for directions</li>
+    <li><strong>Lightspeed Reports</strong> — Online sales and website traffic through your store system</li>
+  </ul>
+
+  <h3>What "Weekly Impact" Looks Like</h3>
+  <p>Here's a realistic picture of what a typical week of activity generates for your store once things are up and running:</p>
+
+  <div class="impact-row">
+    <div class="impact-box">
+      <span class="i-icon">👁️</span>
+      <span class="i-val">500–1,500</span>
+      <span class="i-label">People who see your posts &amp; ads each week</span>
+    </div>
+    <div class="impact-box">
+      <span class="i-icon">🌐</span>
+      <span class="i-val">50–150</span>
+      <span class="i-label">New website visitors per week</span>
+    </div>
+    <div class="impact-box">
+      <span class="i-icon">📧</span>
+      <span class="i-val">35–50%</span>
+      <span class="i-label">Of your email list opens each newsletter</span>
+    </div>
+    <div class="impact-box">
+      <span class="i-icon">📍</span>
+      <span class="i-val">10–30</span>
+      <span class="i-label">People asking Google for directions to your store</span>
+    </div>
+    <div class="impact-box">
+      <span class="i-icon">🛒</span>
+      <span class="i-val">3–10</span>
+      <span class="i-label">Online orders per week by Month 3</span>
+    </div>
+    <div class="impact-box">
+      <span class="i-icon">🆕</span>
+      <span class="i-val">5–15</span>
+      <span class="i-label">New followers gained per week across platforms</span>
+    </div>
+  </div>
+
+  <h3>Growth Targets — One Year Out</h3>
+  <table>
+    <tr><th>What We're Measuring</th><th>Today</th><th>Month 3</th><th>Month 6</th><th>Month 12</th></tr>
+    <tr><td>Website visitors/month</td><td>Starting out</td><td>400</td><td>1,000</td><td>2,500+</td></tr>
+    <tr><td>Email subscribers</td><td>0</td><td>150</td><td>400</td><td>900</td></tr>
+    <tr><td>Facebook followers</td><td>448</td><td>650</td><td>900</td><td>1,500</td></tr>
+    <tr><td>Instagram followers</td><td>0</td><td>250</td><td>700</td><td>2,000</td></tr>
+    <tr><td>Google reviews</td><td>Starting out</td><td>25</td><td>50</td><td>120</td></tr>
+    <tr><td>Online orders/month</td><td>0</td><td>15</td><td>40</td><td>100</td></tr>
+    <tr><td>Revenue from online sales</td><td>0%</td><td>8%</td><td>18%</td><td>28%+</td></tr>
+  </table>
+
+
+  <!-- 10 YOUTUBE PHASE 2 -->
+  <h2>10. YOUTUBE — COMING IN MONTH 4</h2>
+  <div class="card purple">
+    <p>We're keeping things focused for the first three months — Facebook, Instagram, and your website. Once those are humming along, we'll add one more channel: <strong>YouTube.</strong> That's it. No other new platforms after that.</p>
+  </div>
+
+  <h3>Why YouTube Makes Sense for You</h3>
+  <ul>
+    <li>YouTube videos show up in Google search results. A video called "Retro Gaming Store in Iowa" can be found by collectors anywhere in the country — years after you post it.</li>
+    <li>The retro gaming community on YouTube is massive and passionate. These are exactly your customers.</li>
+    <li>Video lets people feel like they know your store before they ever walk in. It builds the kind of trust that turns a one-time visitor into a regular.</li>
+  </ul>
+
+  <h3>A Simple Starting Plan</h3>
+  <ul>
+    <li><strong>"What Came In This Week"</strong> — A casual walkthrough of new items. This is your bread and butter and takes almost no preparation.</li>
+    <li><strong>Store Tour</strong> — One good video showing the whole store. Every new viewer watches it.</li>
+    <li><strong>Item Spotlights</strong> — Short videos on interesting pieces: "Why this old game is worth collecting" or "The story behind this console."</li>
+    <li><strong>Event Recaps</strong> — A quick recap after every tournament showing the community you've built.</li>
+  </ul>
+
+  <p>We start with just 1–2 videos per month. HedgePost handles editing and posting. The video you're already planning for your store tour is the perfect first piece.</p>
+
+
+  <!-- 11 BIG IDEAS AHEAD -->
+  <h2>11. BIG IDEAS FOR THE ROAD AHEAD</h2>
+  <p style="color:rgba(255,255,255,.7);font-style:italic;">These are things we think could be exciting for The Retro Rabbit Hole as you grow. None of them are urgent — they're just ideas to keep in the back of your mind. When the time feels right, we'll be ready to help make them happen.</p>
+
+  <div class="awesome-card">
+    <span class="awesome-icon">📦</span>
+    <div class="awesome-body">
+      <h4>Monthly Mystery Box</h4>
+      <p>A curated box of games, cards, and collectibles shipped to subscribers every month. Offered at a few different price points. This is a way to sell nationwide and create reliable, recurring revenue — customers who love surprises become your most loyal fans.</p>
+    </div>
+  </div>
+
+  <div class="awesome-card">
+    <span class="awesome-icon">🛒</span>
+    <div class="awesome-body">
+      <h4>Selling Rare Items on eBay</h4>
+      <p>Some items — sealed games, graded cards, limited editions — are worth far more to a national buyer than a local one. Listing your rarest finds on eBay alongside your local store creates a second revenue stream with no extra inventory cost.</p>
+    </div>
+  </div>
+
+  <div class="awesome-card">
+    <span class="awesome-icon">🎙️</span>
+    <div class="awesome-body">
+      <h4>Live "New Arrivals" Streams</h4>
+      <p>A casual weekly or bi-weekly Facebook or YouTube Live — just you showing what came in, taking questions, talking about items. No editing required. These build an incredibly loyal community and keep people coming back regularly.</p>
+    </div>
+  </div>
+
+  <div class="awesome-card">
+    <span class="awesome-icon">🤝</span>
+    <div class="awesome-body">
+      <h4>School &amp; Library Partnerships</h4>
+      <p>Partnering with local schools or the public library to run board game clubs or gaming events puts The Retro Rabbit Hole at the center of community life. The goodwill, press coverage, and word-of-mouth this generates is genuinely hard to put a price on.</p>
+    </div>
+  </div>
+
+  <div class="awesome-card">
+    <span class="awesome-icon">💳</span>
+    <div class="awesome-body">
+      <h4>Loyalty Program</h4>
+      <p>A simple points system — earn store credit as you spend — rewards your best customers and gives people a reason to keep coming back. Lightspeed has this built right in. It's especially powerful for your trade-in regulars.</p>
+    </div>
+  </div>
+
+  <div class="awesome-card">
+    <span class="awesome-icon">🗺️</span>
+    <div class="awesome-body">
+      <h4>Regional Shows &amp; Pop-Up Events</h4>
+      <p>A vendor table at a gaming convention in Des Moines, the Quad Cities, or St. Louis puts your store in front of thousands of collectors who've never heard of you. One good show can turn into years of online customers. And the whole trip becomes a week of great content.</p>
+    </div>
+  </div>
+
+  <div class="awesome-card">
+    <span class="awesome-icon">📰</span>
+    <div class="awesome-body">
+      <h4>Local Press Coverage</h4>
+      <p>A locally-owned passion-project store with community events and a great story is exactly what a local reporter wants to write about. A single feature in the Mount Pleasant News or a Southeast Iowa outlet reaches neighbors who haven't found you yet — and that kind of coverage is worth more than any ad.</p>
+    </div>
+  </div>
+
+  <div class="print-note">THE RETRO RABBIT HOLE · YOUR DIGITAL PLAN · HEDGEPOST LLC · MARCH 2026</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board Games | The Retro Rabbit Hole</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A130A;--surface:#0F1C0F;--panel:#142014;
+  --green:#5CC87A;--green-lt:#8FE0A8;--green-dk:#3A9050;
+  --amber:#D4943A;--amber-lt:#EAB860;
+  --cream:#EDE8D5;--mid:rgba(237,232,213,0.72);--soft:rgba(237,232,213,0.42);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cream);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(92,200,122,0.12) 0%,transparent 50%),radial-gradient(ellipse at 70% 70%,rgba(212,148,58,0.08) 0%,transparent 45%);pointer-events:none;z-index:0;}
+/* wood grain texture suggestion */
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(85deg,transparent,transparent 40px,rgba(92,200,122,0.015) 40px,rgba(92,200,122,0.015) 41px);pointer-events:none;z-index:0;}
+
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,19,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(92,200,122,0.2);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--amber),var(--green-lt));}
+.back-btn{display:flex;align-items:center;gap:0.5rem;text-decoration:none;font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--soft);transition:color 0.2s;}
+.back-btn:hover{color:var(--green);}
+.nav-title{font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;color:var(--green);}
+.nav-right{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:var(--soft);text-transform:uppercase;}
+
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 3rem;overflow:hidden;}
+.hex-bg{position:absolute;font-size:20rem;opacity:0.025;pointer-events:none;user-select:none;}
+.hb1{top:-5%;left:-5%;}
+.hb2{bottom:-5%;right:-5%;font-size:14rem;color:rgba(212,148,58,0.04);}
+
+.hero-icon{font-size:5rem;display:block;margin-bottom:1rem;animation:fadeUp 0.8s 0.1s both;filter:drop-shadow(0 8px 24px rgba(92,200,122,0.3));}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--green);margin-bottom:0.75rem;animation:fadeUp 0.8s 0.15s both;}
+.hero-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(3rem,7vw,6.5rem);line-height:1;letter-spacing:-0.01em;animation:fadeUp 0.8s 0.25s both;}
+.hero-title .main{color:var(--green);text-shadow:0 0 60px rgba(92,200,122,0.25);display:block;}
+.hero-title .sub{color:var(--amber);font-style:italic;font-size:0.5em;display:block;margin-top:0.2em;}
+.hero-desc{font-size:clamp(0.95rem,1.8vw,1.15rem);color:var(--mid);line-height:1.75;max-width:560px;margin:1.5rem auto 0;font-style:italic;animation:fadeUp 0.8s 0.4s both;}
+
+.genre-pills{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin:1.75rem 0;animation:fadeUp 0.8s 0.5s both;}
+.gpill{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border-radius:3px;background:rgba(92,200,122,0.1);border:1px solid rgba(92,200,122,0.25);color:var(--green-lt);}
+.gpill.warm{background:rgba(212,148,58,0.1);border-color:rgba(212,148,58,0.25);color:var(--amber-lt);}
+
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s 0.6s both;}
+.btn-green{background:linear-gradient(135deg,var(--green-dk),var(--green));color:#0A130A;padding:13px 28px;font-family:'Playfair Display',serif;font-size:0.8rem;font-weight:700;letter-spacing:0.05em;text-decoration:none;border:none;display:inline-block;transition:all 0.25s;box-shadow:0 4px 20px rgba(92,200,122,0.25);}
+.btn-green:hover{box-shadow:0 8px 40px rgba(92,200,122,0.4);}
+.btn-ghost{background:transparent;color:var(--mid);padding:13px 28px;font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(237,232,213,0.2);display:inline-block;transition:all 0.25s;}
+.btn-ghost:hover{background:rgba(255,255,255,0.03);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+.section-label{font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:0.7rem;margin-bottom:0.75rem;}
+.section-label::before{content:'';display:block;width:28px;height:1px;background:var(--green);}
+.section-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.8rem);color:var(--cream);margin-bottom:0.5rem;line-height:1.1;}
+.section-title em{color:var(--green);font-style:italic;}
+.section-body{font-size:0.97rem;color:var(--mid);line-height:1.8;max-width:640px;}
+
+.game-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(92,200,122,0.08);border:1px solid rgba(92,200,122,0.08);margin-top:2rem;}
+.gt{background:var(--bg);padding:1.75rem 1.5rem;transition:background 0.2s;}
+.gt:hover{background:rgba(92,200,122,0.04);}
+.gt::after{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--green),var(--amber));margin-top:1rem;transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.gt:hover::after{transform:scaleX(1);}
+.gt-icon{font-size:2rem;display:block;margin-bottom:0.75rem;}
+.gt-name{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--green);margin-bottom:0.4rem;}
+.gt-desc{font-size:0.85rem;color:var(--soft);line-height:1.6;}
+
+.event-row{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(92,200,122,0.1);align-items:center;}
+.event-row:first-of-type{border-top:1px solid rgba(92,200,122,0.1);}
+.er-icon{font-size:2rem;flex-shrink:0;}
+.er-info h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;}
+.er-info p{font-size:0.88rem;color:var(--mid);line-height:1.6;}
+.er-tag{margin-left:auto;font-family:'DM Mono',monospace;font-size:0.48rem;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(92,200,122,0.3);color:var(--green);white-space:nowrap;flex-shrink:0;}
+
+.divider{border:none;border-top:1px solid rgba(92,200,122,0.1);margin:0;}
+.cta-strip{background:linear-gradient(135deg,rgba(14,28,14,0.95),rgba(10,19,10,0.98));border-top:1px solid rgba(92,200,122,0.15);}
+.cta-inner{max-width:1100px;margin:0 auto;padding:3rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.cta-text h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--green);margin-bottom:0.5rem;}
+.cta-text p{font-size:0.95rem;color:var(--mid);line-height:1.7;}
+footer{background:rgba(5,9,5,0.98);border-top:1px solid rgba(92,200,122,0.1);}
+footer::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--green),var(--amber),var(--green-lt));}
+.fi{max-width:1100px;margin:0 auto;padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;}
+.fl{font-family:'Playfair Display',serif;font-weight:900;font-size:0.9rem;color:rgba(92,200,122,0.45);}
+footer p{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(237,232,213,0.18);}
+.fhp{color:rgba(212,148,58,0.3);}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.in{opacity:1;transform:none;}
+.d1{transition-delay:0.07s;}.d2{transition-delay:0.14s;}.d3{transition-delay:0.21s;}.d4{transition-delay:0.28s;}.d5{transition-delay:0.35s;}.d6{transition-delay:0.42s;}
+@media(max-width:700px){.cta-inner{flex-direction:column;}.event-row{flex-wrap:wrap;}.er-tag{margin-left:0;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="back-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to the hole
+  </a>
+  <span class="nav-title">Board Games</span>
+  <span class="nav-right">Mount Pleasant, IA</span>
+</nav>
+<section class="hero">
+  <div class="hex-bg hb1">⬡</div>
+  <div class="hex-bg hb2">♟</div>
+  <span class="hero-eyebrow">Gather Around the Table</span>
+  <span class="hero-icon">🎲</span>
+  <h1 class="hero-title">
+    <span class="main">Board Games</span>
+    <span class="sub">& Tabletop Adventures</span>
+  </h1>
+  <p class="hero-desc">Strategy that takes all night. Party games that end friendships. Cooperative challenges that bring them back together. We carry them all.</p>
+  <div class="genre-pills">
+    <span class="gpill">Strategy</span><span class="gpill">Cooperative</span><span class="gpill warm">Party</span>
+    <span class="gpill">Worker Placement</span><span class="gpill warm">Family</span><span class="gpill">Deck Building</span>
+    <span class="gpill">Dungeon Crawl</span><span class="gpill warm">Classic</span>
+  </div>
+  <div class="hero-ctas">
+    <a href="#games" class="btn-green">Browse Games</a>
+    <a href="index.html" class="btn-ghost">← Back to Store</a>
+  </div>
+</section>
+<hr class="divider">
+<div class="section reveal" id="games">
+  <div class="section-label">What We Carry</div>
+  <h2 class="section-title">Games for <em>Every Kind</em><br>of Player</h2>
+  <p class="section-body">New arrivals alongside classics. Something for the seasoned strategist and something for the first-time player.</p>
+  <div class="game-types">
+    <div class="gt reveal d1"><span class="gt-icon">⚔️</span><div class="gt-name">Strategy</div><p class="gt-desc">Deep, rewarding gameplay for sessions that actually go long. Settlers, Catan, Scythe, Terraforming Mars and beyond.</p></div>
+    <div class="gt reveal d2"><span class="gt-icon">🤝</span><div class="gt-name">Cooperative</div><p class="gt-desc">Win together or fail together. Pandemic, Arkham Horror, Spirit Island — games that make the table work as a team.</p></div>
+    <div class="gt reveal d3"><span class="gt-icon">🎉</span><div class="gt-name">Party</div><p class="gt-desc">Codenames, Dixit, Wavelength. Great for mixed groups, great for breaking the ice, great for destroying friendships.</p></div>
+    <div class="gt reveal d4"><span class="gt-icon">👨‍👩‍👧</span><div class="gt-name">Family</div><p class="gt-desc">Games that work for every age at the table. Fast to learn, fun to play, worth coming back to.</p></div>
+    <div class="gt reveal d5"><span class="gt-icon">🗡️</span><div class="gt-name">Dungeon Crawl</div><p class="gt-desc">Gloomhaven, Descent, Hero Quest. Epic campaigns and tactical combat for the dedicated adventuring party.</p></div>
+    <div class="gt reveal d6"><span class="gt-icon">🃏</span><div class="gt-name">Deck Building</div><p class="gt-desc">Dominion, Clank!, Legendary. Build your deck as you play — strategy that evolves with every game.</p></div>
+  </div>
+</div>
+<hr class="divider">
+<div class="section reveal">
+  <div class="section-label">Pull Up a Chair</div>
+  <h2 class="section-title">Game <em>Nights</em></h2>
+  <p class="section-body" style="margin-bottom:1.5rem;">Come play something you've never tried before. We host regular game nights open to everyone — no group required, just show up.</p>
+  <div class="event-row"><span class="er-icon">🎲</span><div class="er-info"><h3>Board Game Saturday</h3><p>Open gaming all afternoon. Learn something new from our shelf or bring your own favorite.</p></div><span class="er-tag">Monthly</span></div>
+  <div class="event-row"><span class="er-icon">🤝</span><div class="er-info"><h3>Teach & Play Nights</h3><p>We demo a new game each session — we teach the rules, you learn by playing. Great for beginners.</p></div><span class="er-tag">Recurring</span></div>
+  <div class="event-row"><span class="er-icon">♟️</span><div class="er-info"><h3>Strategy Nights</h3><p>For the serious player. Longer games, deeper strategy. Sessions run late — plan accordingly.</p></div><span class="er-tag">Monthly</span></div>
+</div>
+<div class="cta-strip reveal">
+  <div class="cta-inner">
+    <div class="cta-text"><h3>Have games to sell?</h3><p>We buy board games in good condition. Bring them in with all the pieces — we'll make you a fair offer on the spot.</p></div>
+    <a href="trade.html" class="btn-green">Sell or Trade</a>
+  </div>
+</div>
+<footer>
+  <div class="fi"><span class="fl">The Retro Rabbit Hole</span><p>114 N. Main St · Mount Pleasant, IA · Locally Owned</p><p class="fhp">HedgePost LLC</p></div>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -138,19 +138,10 @@ body::after {
   margin-bottom: 0;
   animation: logoArrival 1s cubic-bezier(0.22,1,0.36,1) both;
 }
+.logo-css { text-align: center; }
 @keyframes logoArrival {
   from { opacity: 0; transform: scale(0.88) translateY(-20px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.logo-img {
-  width: clamp(280px, 42vw, 560px);
-  display: block;
-  margin: 0 auto;
-  /* multiply knocks out white backgrounds */
-  mix-blend-mode: multiply;
-  filter: drop-shadow(0 8px 40px rgba(245,200,66,0.35))
-          drop-shadow(0 2px 12px rgba(0,0,0,0.6));
 }
 
 /* glow halo behind logo */
@@ -195,6 +186,11 @@ body::after {
   text-transform: uppercase;
   animation: blinkFade 2s ease-in-out infinite;
 }
+@keyframes bunnyFloat {
+  0%,100%{transform:translateY(0) rotate(-4deg);}
+  50%{transform:translateY(-14px) rotate(4deg);}
+}
+
 @keyframes blinkFade {
   0%,100% { opacity: 1; } 50% { opacity: 0.4; }
 }
@@ -567,11 +563,12 @@ footer p {
   <!-- LOGO — center of the hole -->
   <div class="logo-wrap">
     <div class="logo-halo"></div>
-    <img
-      src="/mnt/user-data/uploads/Logo__2_.pdf"
-      alt="The Retro Rabbit Hole"
-      class="logo-img"
-    >
+    <div class="logo-css">
+      <div style="font-family:'Press Start 2P',monospace;font-size:clamp(0.5rem,1.2vw,0.75rem);color:#7EC8E3;letter-spacing:0.4em;margin-bottom:0.25em;text-shadow:0 0 20px rgba(126,200,227,0.3);">THE</div>
+      <div style="font-family:'Press Start 2P',monospace;font-size:clamp(3rem,8.5vw,7.5rem);color:#F5C842;text-shadow:4px 4px 0 #F08030,8px 8px 0 rgba(240,128,48,0.28),0 0 60px rgba(245,200,66,0.22);line-height:1.05;letter-spacing:0.02em;">RETRO</div>
+      <div style="font-family:'Press Start 2P',monospace;font-size:clamp(1.1rem,3vw,2.8rem);color:#7EC8E3;text-shadow:3px 3px 0 #1A2A5E,0 0 40px rgba(126,200,227,0.18);line-height:1.35;margin-top:0.1em;letter-spacing:0.04em;">RABBIT HOLE</div>
+      <div style="font-size:clamp(3rem,6vw,5.5rem);margin-top:0.6rem;display:inline-block;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5));animation:bunnyFloat 3.5s ease-in-out infinite;">🐰</div>
+    </div>
   </div>
 
   <p class="logo-tagline">
@@ -761,29 +758,6 @@ const io = new IntersectionObserver(es => {
   es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
 }, { threshold: 0.08 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// Logo: PDF won't render as img src in browser — render as inline SVG placeholder
-// In production this would be an exported PNG from the PDF
-// For preview, replace src with actual PNG path
-const logoImg = document.querySelector('.logo-img');
-if (logoImg) {
-  logoImg.onerror = function() {
-    // Fallback text logo if PDF doesn't render as img
-    const wrap = this.parentElement;
-    this.style.display = 'none';
-    const fallback = document.createElement('div');
-    fallback.innerHTML = `
-      <div style="text-align:center;padding:1rem 0;">
-        <div style="font-family:'Press Start 2P',monospace;font-size:clamp(0.5rem,1.2vw,0.7rem);color:#7EC8E3;letter-spacing:0.4em;margin-bottom:0.3em;">THE</div>
-        <div style="font-family:'Press Start 2P',monospace;font-size:clamp(2.8rem,8vw,7rem);color:#F5C842;text-shadow:4px 4px 0 #F08030,8px 8px 0 rgba(240,128,48,0.3),0 0 60px rgba(245,200,66,0.25);line-height:1;">RETRO</div>
-        <div style="font-family:'Press Start 2P',monospace;font-size:clamp(1rem,3vw,2.6rem);color:#7EC8E3;text-shadow:3px 3px 0 #1E3A7A,0 0 40px rgba(126,200,227,0.2);line-height:1.3;margin-top:0.1em;">RABBIT HOLE</div>
-        <div style="font-size:clamp(3rem,6vw,5rem);margin-top:0.5rem;animation:bunnyFloat 3.5s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5));">🐰</div>
-      </div>
-      <style>@keyframes bunnyFloat{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-14px) rotate(4deg);}}</style>
-    `;
-    wrap.appendChild(fallback);
-  };
-}
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a => {
